@@ -83,6 +83,16 @@ jobs:
         env:
           ADMOB_ANDROID_APP_ID: ${{ secrets.ADMOB_ANDROID_APP_ID }}
 
+      - name: Gradle-Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-agp891-${{ runner.os }}
+          restore-keys: |
+            gradle-android-agp891-
+
       - name: Abhängigkeiten laden
         run: flutter pub get
 
@@ -95,7 +105,7 @@ jobs:
       - name: App Bundle bauen (unsigniert, Zielgruppe 16+, nur Kapitel 1 kostenlos)
         env:
           ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
-        run: flutter build appbundle --release --dart-define=ADMOB_REWARDED_ANDROID=$ADMOB_REWARDED_ANDROID
+        run: bash scripts/retry.sh 4 90 flutter build appbundle --release --dart-define=ADMOB_REWARDED_ANDROID=$ADMOB_REWARDED_ANDROID
 
       - name: Dateien für das Release vorbereiten
         id: files

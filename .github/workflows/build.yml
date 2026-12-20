@@ -32,6 +32,16 @@ jobs:
         env:
           ADMOB_ANDROID_APP_ID: ${{ secrets.ADMOB_ANDROID_APP_ID }}
 
+      - name: Gradle-Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-agp891-${{ runner.os }}
+          restore-keys: |
+            gradle-android-agp891-
+
       - run: flutter pub get
 
       - name: Inhalte prüfen
@@ -43,7 +53,7 @@ jobs:
       - name: Debug-APK (alle Kapitel freigeschaltet)
         run: |
           set -o pipefail
-          flutter build apk --debug 2>&1 | tee debug-build.log
+          bash scripts/retry.sh 4 90 flutter build apk --debug 2>&1 | tee debug-build.log
 
       - name: Fehlerauszug als Annotation (Diagnose)
         if: failure()
@@ -63,14 +73,10 @@ jobs:
           PY
 
       - name: Release-APK (nur Kapitel 1 kostenlos)
-        run: >
-          flutter build apk --release
-          --dart-define=ADMOB_REWARDED_ANDROID=${{ secrets.ADMOB_REWARDED_ANDROID }}
+        run: bash scripts/retry.sh 4 90 flutter build apk --release --dart-define=ADMOB_REWARDED_ANDROID=${{ secrets.ADMOB_REWARDED_ANDROID }}
 
       - name: App Bundle (.aab) für Google Play
-        run: >
-          flutter build appbundle --release
-          --dart-define=ADMOB_REWARDED_ANDROID=${{ secrets.ADMOB_REWARDED_ANDROID }}
+        run: bash scripts/retry.sh 4 90 flutter build appbundle --release --dart-define=ADMOB_REWARDED_ANDROID=${{ secrets.ADMOB_REWARDED_ANDROID }}
 
       - uses: actions/upload-artifact@v4
         with:
