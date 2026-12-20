@@ -51,26 +51,7 @@ jobs:
         run: flutter test
 
       - name: Debug-APK (alle Kapitel freigeschaltet)
-        run: |
-          set -o pipefail
-          bash scripts/retry.sh 4 90 flutter build apk --debug 2>&1 | tee debug-build.log
-
-      - name: Fehlerauszug als Annotation (Diagnose)
-        if: failure()
-        run: |
-          python3 - <<'PY'
-          import re, pathlib
-          p = pathlib.Path('debug-build.log')
-          if not p.exists():
-              print('::error::kein Build-Log vorhanden')
-          else:
-              text = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', p.read_text(encoding='utf-8', errors='replace'))
-              tail = text.splitlines()[-160:]
-              for i in range(0, len(tail), 40):
-                  chunk = '\n'.join(tail[i:i+40])
-                  chunk = chunk.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-                  print(f'::error title=Debug-Build Auszug {i // 40 + 1}::{chunk}')
-          PY
+        run: bash scripts/retry.sh 4 90 flutter build apk --debug
 
       - name: Release-APK (nur Kapitel 1 kostenlos)
         run: bash scripts/retry.sh 4 90 flutter build apk --release --dart-define=ADMOB_REWARDED_ANDROID=${{ secrets.ADMOB_REWARDED_ANDROID }}
