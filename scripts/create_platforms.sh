@@ -38,6 +38,14 @@ grep -q 'com.google.android.gms.ads.APPLICATION_ID' "$MANIFEST" || \
 perl -pi -e 's|android:label="[^"]*"|android:label="MatheJeopardy"|' "$MANIFEST"
 # google_mobile_ads braucht mindestens API 23
 perl -pi -e 's/flutter\.minSdkVersion/23/g' android/app/build.gradle*
+# Target-SDK: Google Play verlangt für Updates die jeweils aktuelle API-Stufe.
+# Stand Dezember 2026: 36. Bitte in der Play Console die aktuelle Anforderung prüfen.
+TARGET_SDK="${TARGET_SDK:-36}"
+export TARGET_SDK
+perl -pi -e 's/targetSdk = flutter\.targetSdkVersion/targetSdk = $ENV{TARGET_SDK}/; s/targetSdkVersion flutter\.targetSdkVersion/targetSdkVersion $ENV{TARGET_SDK}/' android/app/build.gradle*
+perl -pi -e 's/compileSdk = flutter\.compileSdkVersion/compileSdk = $ENV{TARGET_SDK}/; s/compileSdkVersion flutter\.compileSdkVersion/compileSdkVersion $ENV{TARGET_SDK}/' android/app/build.gradle*
+# Release bewusst unsigniert lassen. Signiert wird lokal mit scripts/sign_release.sh.
+perl -pi -e 's{signingConfig = signingConfigs\.getByName\("debug"\)}{// bewusst unsigniert: Signatur mit scripts/sign_release.sh}; s{signingConfig signingConfigs\.debug}{// bewusst unsigniert: Signatur mit scripts/sign_release.sh}' android/app/build.gradle*
 # Application-ID
 perl -pi -e 's/com\.example\.mathe_jeopardy/$ENV{APP_ID}/g' android/app/build.gradle*
 
@@ -67,4 +75,4 @@ else
   echo "==> iOS-Anpassungen werden nur auf macOS ausgeführt (PlistBuddy, pod). Auf dem Mac erneut starten."
 fi
 
-echo "==> Hinweis Android-Signing: siehe README, Abschnitt 'Release-Signing'."
+echo "==> Release-Builds sind unsigniert. Signieren: bash scripts/sign_release.sh <Datei>"

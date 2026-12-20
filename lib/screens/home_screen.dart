@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import '../data/content_repository.dart';
 import '../models/content.dart';
+import '../services/consent_service.dart';
 import '../services/purchase_service.dart';
 import '../services/unlock_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/unlock_sheet.dart';
 import 'board_screen.dart';
+import 'legal_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -32,12 +34,43 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _onMenu(BuildContext context, String value) {
+    if (value == 'ads') {
+      ConsentService.instance.showPrivacyOptions();
+      return;
+    }
+    final isPrivacy = value == 'privacy';
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LegalScreen(
+          title: isPrivacy ? 'Datenschutz' : 'Impressum',
+          assetPath: isPrivacy
+              ? 'assets/legal/datenschutz.md'
+              : 'assets/legal/impressum.md',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return GameBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(title: const Text('MatheJeopardy')),
+        appBar: AppBar(
+          title: const Text('MatheJeopardy'),
+          actions: [
+            PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert),
+              onSelected: (value) => _onMenu(context, value),
+              itemBuilder: (context) => const [
+                PopupMenuItem(value: 'privacy', child: Text('Datenschutz')),
+                PopupMenuItem(value: 'imprint', child: Text('Impressum')),
+                PopupMenuItem(value: 'ads', child: Text('Werbe-Einstellungen')),
+              ],
+            ),
+          ],
+        ),
         body: FutureBuilder<List<Chapter>>(
           future: _chapters,
           builder: (context, snapshot) {

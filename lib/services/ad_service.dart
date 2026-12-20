@@ -16,7 +16,7 @@ class AdService {
 
     RewardedAd.load(
       adUnitId: AppConfig.rewardedAdUnitId,
-      request: const AdRequest(),
+      request: AdRequest(nonPersonalizedAds: true),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           var rewarded = false;

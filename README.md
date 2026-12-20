@@ -1,77 +1,100 @@
 # MatheJeopardy
 
 Mathe-Quiz im Jeopardy-Stil für Klasse 10 am Gymnasium Baden-Württemberg.
-Eine Flutter-App für **Android** und **iOS**.
+Eine Flutter-App für **Android** und **iOS**, Zielgruppe **16+**.
 
 - **Kapitel 1** (Ganzrationale Funktionen, 35 Fragen aus dem Original-Spielfeld) ist kostenlos.
 - **Kapitel 2–4** (Trigonometrische Funktionen, Binomialverteilung, Einführung in die Differentialrechnung) werden freigeschaltet durch
   - **Kauf** (Nicht-Verbrauchsprodukt) oder
-  - **5 vollständig angesehene Werbungen** (Rewarded Ads).
-- Ein Kauf „Alle Kapitel“ ist optional vorbereitet.
+  - **5 vollständig angesehene Werbungen**.
+- Ein Kauf „Alle Kapitel“ ist vorbereitet.
+- **Werbung ist nicht personalisiert.** Es gibt keine Konten, keine Analyse-Dienste und keine Tracking-Erlaubnis.
 
 ## Projektstruktur
 
 ```
-assets/content/          Fragen als JSON (index.json listet die Kapitel)
-assets/images/ch01/      Grafiken aus der Original-Präsentation
-lib/                     Flutter-Code
-  config/app_config.dart Freischalt-Logik, Produkt-IDs, Werbe-IDs
-  services/              Freischaltung, Käufe, Werbung
-  screens/               Startseite, Spielfeld, Frage
-test/                    Inhalts-Tests
-tools/validate_content.py  Prüft alle Inhalte (Werte 1–5 je Kategorie, Bilder vorhanden)
+assets/content/            Fragen als JSON (index.json listet die Kapitel)
+assets/images/ch01/        Grafiken aus der Original-Präsentation
+assets/legal/              Datenschutzerklärung und Impressum (Quelle für App und Webseite)
+lib/                       Flutter-Code
+  config/app_config.dart     Freischaltung, Produkt-IDs, Werbe-IDs
+  services/                  Freischaltung, Käufe, Werbung, Einwilligung
+  screens/                   Startseite, Spielfeld, Frage, Rechtstexte
+docs/                      Webseite für Datenschutz und Impressum (GitHub Pages)
+store/STORE_ANTWORTEN.md   Antworten für Play Console und App Store Connect
 scripts/create_platforms.sh  Erzeugt android/ und ios/ (inkl. Xcode-Projekt) und passt sie an
-.github/workflows/build.yml  CI: Debug-APK, Release-APK, AAB, iOS-Xcode-Archiv
+scripts/sign_release.sh      Signiert unsignierte AAB/APK lokal mit deinem Upload-Keystore
+tools/validate_content.py    Prüft alle Inhalte
+tools/build_legal_html.py    Erzeugt docs/*.html aus assets/legal/*.md
+.github/workflows/build.yml  CI: Debug-APK, Release-APK (unsigniert), AAB (unsigniert), iOS-Archiv
 ```
 
-## Spielprinzip
+## Builds
 
-1. Kapitel wählen. Gesperrte Kapitel öffnen das Freischalt-Fenster.
-2. Im Spielfeld eine Frage antippen. Die Punkte sind 100 × Stufe (100 bis 500).
-3. Frage lesen, dann „Lösung anzeigen“.
-4. Das Team, das gerade antwortet, bekommt bei „Richtig“ die Punkte, bei „Falsch“ werden sie abgezogen.
-   „Ohne Punkte“ beendet die Frage ohne Änderung.
+| Build | Befehl | Inhalt | Signatur |
+|---|---|---|---|
+| **Debug-APK** | `flutter build apk --debug` | Alle Kapitel frei | Debug-Schlüssel, direkt installierbar |
+| **Release-APK** | `flutter build apk --release` | Nur Kapitel 1 frei | **unsigniert**, mit `scripts/sign_release.sh` signieren |
+| **AAB** | `flutter build appbundle --release` | Nur Kapitel 1 frei | **unsigniert**, mit `scripts/sign_release.sh` signieren |
+| **iOS** | `flutter build ipa --release --no-codesign` | Xcode-Archiv | in Xcode signieren und hochladen |
 
-## Debug- und Release-Builds
+Die unsignierten Dateien landen unter:
+- `build/app/outputs/bundle/release/app-release.aab`
+- `build/app/outputs/flutter-apk/app-release-unsigned.apk`
 
-Die Freischaltung hängt am Build-Typ:
+Die CI-Läufe (GitHub Actions, Tab „Actions“) laden diese Dateien als Artefakte herunter, Name `android-release-unsigned`.
 
-| Build | Befehl | Inhalt |
-|---|---|---|
-| **Debug-APK** | `flutter build apk --debug` | Alle Kapitel sind frei (`kDebugMode`) |
-| **Release-APK** | `flutter build apk --release` | Nur Kapitel 1 ist frei, der Rest ist gesperrt |
-| **AAB** | `flutter build appbundle --release` | Für Google Play, gleiche Freischaltung wie Release-APK |
-| **iOS** | `flutter build ipa --release --no-codesign` | Xcode-Archiv, danach in Xcode signieren |
+## Einrichtung
 
-Die Debug-APK liegt unter `build/app/outputs/flutter-apk/app-debug.apk`,
-die Release-APK unter `app-release.apk`, das AAB unter `build/app/outputs/bundle/release/app-release.aab`.
-
-## Einrichtung (einmalig, lokal oder auf dem Mac)
-
-Voraussetzung: **Flutter 3.27.x** (in CI fest gepinnt). Für iOS zusätzlich macOS, Xcode und CocoaPods.
+Voraussetzung: **Flutter 3.27.x** (in CI fest gepinnt), Java 17. Für iOS zusätzlich macOS, Xcode und CocoaPods.
 
 ```bash
 flutter pub get
 bash scripts/create_platforms.sh     # erzeugt android/ und ios/ und passt sie an
 python3 tools/validate_content.py    # Inhalte prüfen
+python3 tools/build_legal_html.py    # docs/ aus assets/legal/ erzeugen
 flutter test
 flutter run                          # Debug auf Gerät/Emulator (alle Kapitel frei)
 ```
 
-Auf dem Mac danach `open ios/Runner.xcworkspace` in Xcode öffnen, Team und Signing setzen.
+Auf dem Mac danach `open ios/Runner.xcworkspace` in Xcode öffnen, Team und Signierung setzen.
 
-## Store-Einrichtung (vor dem Veröffentlichen)
+`create_platforms.sh` setzt außerdem: Internet-Berechtigung, AdMob-App-ID, minSdk 23, Target-SDK 36 (`TARGET_SDK` überschreibbar), iOS-Mindestversion 13.0, Bundle-ID `de.mathejeopardy.app` und den Release-Build ohne Debug-Signatur.
+
+Prüfe in der Play Console die aktuell verlangte Target-API. Wenn der Build mit API 36 scheitert, muss Flutter auf eine neuere Version angehoben und der CI-Pin angepasst werden.
+
+## Lokal signieren
+
+Den Upload-Keystore erzeugst du selbst, er wird nie ins Repo committet (`.gitignore`):
+
+```bash
+keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+
+bash scripts/sign_release.sh build/app/outputs/bundle/release/app-release.aab        # → app-release-signed.aab
+bash scripts/sign_release.sh build/app/outputs/flutter-apk/app-release-unsigned.apk  # → app-release-unsigned-signed.apk
+```
+
+Das Skript fragt die Passwörter interaktiv ab. Für APKs braucht es `zipalign` und `apksigner` aus den Android-Build-Tools (im PATH). Die signierte AAB lädst du in der Play Console hoch.
+
+Google Play App Signing: Beim ersten Upload den Upload-Key registrieren. Den Keystore sicher sichern, ein Verlust kostet viel Zeit.
+
+## Store-Einrichtung
+
+Die Texte und Antworten für beide Konsolen stehen in `store/STORE_ANTWORTEN.md`. Dort sind auch Datensicherheit (Play), App-Datenschutz (Apple), Produkte und Beschreibungen.
 
 ### Werbung (Google AdMob)
 1. AdMob-Konto anlegen, je Plattform eine App anlegen.
 2. Je Plattform eine **Belohnungs-Anzeige** (Rewarded) anlegen.
-3. IDs in CI-Secrets hinterlegen bzw. lokal übergeben:
+3. IDs als CI-Secrets hinterlegen bzw. lokal übergeben:
    - `ADMOB_ANDROID_APP_ID`, `ADMOB_IOS_APP_ID` (für `create_platforms.sh`)
    - `ADMOB_REWARDED_ANDROID`, `ADMOB_REWARDED_IOS` (für `--dart-define`)
-4. Ohne diese Werte verwendet die App Googles **Test-IDs**. Im Store dürfen keine Test-IDs laufen.
+4. Ohne diese Werte läuft Googles **Test-ID**. Im Store darf keine Test-ID laufen.
+5. In AdMob unter Datenschutz/Einwilligung das Formular für EWR, UK und Schweiz einrichten, passend zur Einwilligungsabfrage in der App.
+
+Die App fordert jede Werbung als **nicht personalisiert** an (`AdRequest(nonPersonalizedAds: true)`) und setzt die maximale Inhaltsfreigabe auf PG.
 
 ### In-App-Käufe
-Diese Produkte als **Nicht-Verbrauchsprodukte** (Non-consumable) anlegen, mit exakt diesen IDs:
+Als **Nicht-Verbrauchsprodukte** mit exakt diesen IDs anlegen:
 
 | Produkt-ID | Vorschlag Preis |
 |---|---|
@@ -80,76 +103,37 @@ Diese Produkte als **Nicht-Verbrauchsprodukte** (Non-consumable) anlegen, mit ex
 | `unlock_ch04_differentialrechnung` | 1,99 € |
 | `unlock_alle_kapitel` | 4,99 € |
 
-### Android: Release-Signing
-Das AAB muss mit einem Upload-Key signiert sein, sonst nimmt Google Play es nicht an.
+### Datenschutz-Webseite
+GitHub → Repo → Settings → Pages → Source: „Deploy from a branch“, Branch `main`, Ordner `/docs`.
+Die Seiten sind danach unter https://wa-ci3000.github.io/MatheJeopardy/datenschutz.html und `/impressum.html` erreichbar.
 
-1. Keystore erzeugen: `keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
-2. `android/key.properties` anlegen (wird nicht committet):
-   ```
-   storePassword=...
-   keyPassword=...
-   keyAlias=upload
-   storeFile=upload-keystore.jks
-   ```
-3. In `android/app/build.gradle.kts` vor `android { ... }`:
-   ```kotlin
-   import java.util.Properties
+Vor der Veröffentlichung in `assets/legal/datenschutz.md` und `impressum.md` alle Platzhalter in eckigen Klammern ausfüllen (Name, Anschrift, E-Mail, Datum). Danach `python3 tools/build_legal_html.py` ausführen und die Änderungen committen.
 
-   val keystoreProps = Properties().apply {
-       val f = rootProject.file("key.properties")
-       if (f.exists()) load(f.inputStream())
-   }
-   ```
-   Und im `android { ... }`-Block:
-   ```kotlin
-   signingConfigs {
-       create("release") {
-           keyAlias = keystoreProps["keyAlias"] as String
-           keyPassword = keystoreProps["keyPassword"] as String
-           storeFile = file(keystoreProps["storeFile"] as String)
-           storePassword = keystoreProps["storePassword"] as String
-       }
-   }
-   buildTypes {
-       release {
-           signingConfig = signingConfigs.getByName("release")
-       }
-   }
-   ```
-   Der Keystore muss zusätzlich sicher gesichert werden (Google Play App Signing kann den Schlüssel verwalten).
+## Zielgruppe 16+
 
-### iOS
-- Apple Developer Program, App-ID `de.mathejeopardy.app` anlegen.
-- In App Store Connect die In-App-Produkte oben anlegen.
-- Im Xcode-Archiv signieren und hochladen (Organizer oder Transporter).
-
-## Jugendschutz und Datenschutz (wichtig)
-
-Die Zielgruppe ist 15–16 Jahre alt. Das hat rechtliche Folgen:
-
-- **DSGVO:** In Deutschland liegt die Altersgrenze für eine eigene Einwilligung in Datenverarbeitung bei **16 Jahren** (Art. 8 DSGVO). Für jüngere Nutzer braucht es die Zustimmung der Eltern. Ein Einwilligungsdialog (z. B. Googles UMP-SDK) ist deshalb Pflicht, bevor personalisierte Werbung ausgeliefert wird.
-- **Werbung für Minderjährige:** Empfehlung: nicht personalisierte Werbung für alle Nutzer, bis das Einwilligungsmanagement steht. Im AdMob-Konto die Einstellungen für Kinder/Minderjährige prüfen.
-- **Altersfreigabe:** In Play Console und App Store Connect ehrlich angeben (bei Zielgruppe unter 13 gelten die strengeren Families-Richtlinien).
-- **Käufe:** Minderjährige kaufen nur mit Zustimmung der Eltern (Ask to Buy / Familienfreigabe). Das liegt bei Google und Apple, die App muss das nicht selbst lösen.
-- **Datenschutzerklärung:** Pflicht im Store. Sie muss Werbung, Käufe und lokal gespeicherte Freischaltungen beschreiben.
+- Die Store-Zielgruppe ist 16–17 und 18+. Kinder unter 13 sind ausgeschlossen.
+- Werbung ist nicht personalisiert. Es gibt keine Konten und keine Analyse-Dienste.
+- Ein Einwilligungsformular (Google UMP) erscheint nur dort, wo es vorgeschrieben ist. Über das Menü „Werbe-Einstellungen“ lässt es sich jederzeit erneut öffnen.
+- Die Datenschutzerklärung beschreibt die Datenverarbeitung vollständig. Sie muss vor dem Absenden ausgefüllt werden.
 
 ## Bekannte Einschränkungen
 
-- **Freischaltung ist lokal:** Der Status wird im Gerät gespeichert (`shared_preferences`). Käufe werden über Google/Apple bestätigt, aber nicht über einen eigenen Server geprüft. Ein manipuliertes Gerät kann die Sperre umgehen. Für ein Lernspiel ist das vertretbar, Server-Prüfung der Käufe wäre die Erweiterung.
-- **Inhalte:** Die Fragen sind mit Sorgfalt geprüft, aber vor der Veröffentlichung sollte eine Lehrkraft sie gegenlesen.
-- **Mathematik-Darstellung:** Formeln stehen als Unicode-Text (z. B. x², √x). Für komplexere Formeln wäre eine Formelbibliothek wie `flutter_math_fork` sinnvoll.
+- **Freischaltung ist lokal:** Der Status liegt im Gerät (`shared_preferences`). Käufe werden über Google bzw. Apple bestätigt, aber nicht über einen eigenen Server geprüft. Ein manipuliertes Gerät kann die Sperre umgehen.
+- **Inhalte:** Die Fragen sind mit Sorgfalt geprüft. Eine Lehrkraft sollte sie vor der Veröffentlichung gegenlesen.
+- **Formeln:** Sie stehen als Unicode-Text (z. B. x², √x). Für komplexere Formeln wäre eine Formelbibliothek sinnvoll.
+- **Ungeprüfte Plugin-APIs:** Die Flutter-Pakete `google_mobile_ads` (v5), `in_app_purchase` (v3) und die UMP-Aufrufe wurden nicht gegen einen echten Build geprüft. Die erste CI-Runde zeigt, ob Anpassungen nötig sind.
 
 ## Korrekturen gegenüber der Vorlage
 
 In der Präsentation `17__Jeopardy_Abschluss.pptx` waren zwei Lösungen unvollständig:
 
-- Folie 5: `1/x² < 0,01` hat die Lösung **|x| > 10**. Die Vorlage nannte nur x > 10, x < −10 fehlte.
+- Folie 5: `1/x² < 0,01` hat die Lösung **|x| > 10**. Die Vorlage nannte nur x > 10.
 - Folie 6: `1/x² > 10⁶` hat die Lösung **0 < |x| < 1/1000**. Die Vorlage nannte nur die positiven x.
 
 Beide sind in `ch01_ganzrationale_funktionen.json` korrigiert und mit einem Hinweis versehen.
 
 ## Inhalte erweitern
 
-Ein neues Kapitel ist eine neue JSON-Datei in `assets/content/` mit `id`, `number`, `title`, `subtitle` und genau 5 Kategorien à 5 Fragen (`value` 1 bis 5). Dann den Dateinamen in `index.json` eintragen und `python3 tools/validate_content.py` ausführen. Für das Produkt im Store eine neue ID `unlock_<id>` anlegen.
+Ein neues Kapitel ist eine JSON-Datei in `assets/content/` mit `id`, `number`, `title`, `subtitle` und genau 5 Kategorien à 5 Fragen (`value` 1 bis 5). Die Datei in `index.json` eintragen und `python3 tools/validate_content.py` ausführen. Für den Store eine neue Produkt-ID `unlock_<id>` anlegen.
 
-Noch nicht enthalten, aber nach gleichem Schema ergänzbar: „Einführung in die analytische Geometrie“ und „Anwendungen der Differentialrechnung“ aus dem Beispielcurriculum Klasse 10 Gymnasium BW.
+Noch nicht enthalten, aber nach gleichem Schema ergänzbar: „Einführung in die analytische Geometrie“ und „Anwendungen der Differentialrechnung“.
