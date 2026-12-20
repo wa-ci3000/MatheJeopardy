@@ -38,6 +38,14 @@ grep -q 'com.google.android.gms.ads.APPLICATION_ID' "$MANIFEST" || \
 perl -pi -e 's|android:label="[^"]*"|android:label="MatheJeopardy"|' "$MANIFEST"
 # google_mobile_ads braucht mindestens API 23
 perl -pi -e 's/flutter\.minSdkVersion/23/g' android/app/build.gradle*
+# Android Gradle Plugin und Gradle-Wrapper anheben. Das Flutter-Template nutzt AGP 8.1.0,
+# AndroidX-Bibliotheken (z. B. webkit 1.14) verlangen mindestens 8.1.1. AGP 8.9.1 kann API 36.
+AGP_VERSION="8.9.1"
+GRADLE_VERSION="8.11.1"
+perl -pi -e 's/(id\s*\(?\s*["\x27]com\.android\.application["\x27]\s*\)?\s*version\s*)["\x27][0-9.]+["\x27]/$1"$ENV{AGP_VERSION}"/' android/settings.gradle*
+perl -pi -e 's/com\.android\.tools\.build:gradle:[0-9.]+/com.android.tools.build:gradle:$ENV{AGP_VERSION}/' android/build.gradle*
+perl -pi -e 's{gradle-[0-9.]+-(all|bin)\.zip}{gradle-$ENV{GRADLE_VERSION}-all.zip}' android/gradle/wrapper/gradle-wrapper.properties
+export AGP_VERSION GRADLE_VERSION
 # Target-SDK: Google Play verlangt für Updates die jeweils aktuelle API-Stufe.
 # Stand Dezember 2026: 36. Bitte in der Play Console die aktuelle Anforderung prüfen.
 TARGET_SDK="${TARGET_SDK:-36}"
