@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Erzeugt die nativen Projekte android/ und ios/ (inkl. Xcode-Projekt) und passt sie an
+# MatheJeopardy an. Einmal ausführen, danach liegen die Projekte im Repo.
+#
+# Voraussetzung: Flutter-SDK 3.27.x im PATH.
+# Optional (für Store-Builds): AdMob-App-IDs
+#   ADMOB_ANDROID_APP_ID="ca-app-pub-XXXX~YYYY"
+#   ADMOB_IOS_APP_ID="ca-app-pub-XXXX~ZZZZ"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+ORG="de.mathejeopardy"
+APP_ID="de.mathejeopardy.app"
+ADMOB_ANDROID_APP_ID="${ADMOB_ANDROID_APP_ID:-ca-app-pub-3940256099942544~3347511713}"
+ADMOB_IOS_APP_ID="${ADMOB_IOS_APP_ID:-ca-app-pub-3940256099942544~1458002511}"
+export ADMOB_ANDROID_APP_ID ADMOB_IOS_APP_ID APP_ID
+
+if [ ! -d android ] || [ ! -d ios ]; then
+  echo "==> Erzeuge Plattformprojekte mit flutter create ..."
+  TMP="$(mktemp -d)"
+  flutter create --platforms=android,ios --org "$ORG" --project-name mathe_jeopardy "$TMP/scaffold" >/dev/null
+  [ -d android ] || cp -R "$TMP/scaffold/android" ./android
+  [ -d ios ] || cp -R "$TMP/scaffold/ios" ./ios
+  rm -rf "$TMP"
+else
+  echo "==> android/ und ios/ sind vorhanden, flutter create wird übersprungen."
+fi
+
+echo "==> Android anpassen ..."
+MANIFEST=android/app/src/main/AndroidManifest.xml
+# Internet-Berechtigung auch im Release-Build (Werbung und Käufe brauchen sie)
+grep -q 'android.permission.INTERNET' "$MANIFEST" || \
+  perl -0pi -e 's|(<manifest[^>]*>)|$1\n    <uses-permission android:name="android.permission.INTERNET" />|' "$MANIFEST"
+# AdMob-App-ID
+grep -q 'com.google.android.gms.ads.APPLICATION_ID' "$MANIFEST" || \
+  perl -0pi -e 's|(<application[^>]*>)|$1\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="$ENV{ADMOB_ANDROID_APP_ID}" />|' "$MANIFEST"
+perl -pi -e 's|android:label="[^"]*"|android:label="MatheJeopardy"|' "$MANIFEST"
+# google_mobile_ads braucht mindestens API 23
+perl -pi -e 's/flutter\.minSdkVersion/23/g' android/app/build.gradle*
+# Application-ID
+perl -pi -e 's/com\.example\.mathe_jeopardy/$ENV{APP_ID}/g' android/app/build.gradle*
+
+if [ "$(uname)" = "Darwin" ]; then
+  echo "==> iOS anpassen ..."
+  PLIST=ios/Runner/Info.plist
+  PB=/usr/libexec/PlistBuddy
+  set_plist() { # Schlüssel Typ Wert
+    $PB -c "Delete :$1" "$PLIST" >/dev/null 2>&1 || true
+    $PB -c "Add :$1 $2 $3" "$PLIST"
+  }
+  set_plist GADApplicationIdentifier string "$ADMOB_IOS_APP_ID"
+  set_plist CFBundleDisplayName string "MatheJeopardy"
+  # SKAdNetwork-Kennung von Google. Die vollständige Liste steht in der AdMob-Dokumentation.
+  $PB -c "Delete :SKAdNetworkItems" "$PLIST" >/dev/null 2>&1 || true
+  $PB -c "Add :SKAdNetworkItems array" \
+      -c "Add :SKAdNetworkItems:0 dict" \
+      -c "Add :SKAdNetworkItems:0:SKAdNetworkIdentifier string cstr6suwn9.skadnetwork" "$PLIST"
+  # Mindest-iOS-Version für google_mobile_ads
+  perl -pi -e "s/# platform :ios, '[0-9.]+'/platform :ios, '13.0'/" ios/Podfile
+  perl -pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 13.0;/g' ios/Runner.xcodeproj/project.pbxproj
+  # Bundle-ID (RunnerTests zuerst, sonst greift die allgemeine Regel)
+  perl -pi -e 's/PRODUCT_BUNDLE_IDENTIFIER = com\.example\.[^;]*RunnerTests;/PRODUCT_BUNDLE_IDENTIFIER = $ENV{APP_ID}.RunnerTests;/g; s/PRODUCT_BUNDLE_IDENTIFIER = com\.example\.[^;]*;/PRODUCT_BUNDLE_IDENTIFIER = $ENV{APP_ID};/g' ios/Runner.xcodeproj/project.pbxproj
+  (cd ios && pod --version >/dev/null 2>&1 && pod install --repo-update >/dev/null) || echo "Hinweis: pod install später in ios/ ausführen."
+  echo "==> Fertig. Xcode-Projekt öffnen: open ios/Runner.xcworkspace"
+else
+  echo "==> iOS-Anpassungen werden nur auf macOS ausgeführt (PlistBuddy, pod). Auf dem Mac erneut starten."
+fi
+
+echo "==> Hinweis Android-Signing: siehe README, Abschnitt 'Release-Signing'."
