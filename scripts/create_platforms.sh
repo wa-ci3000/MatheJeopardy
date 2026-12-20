@@ -46,6 +46,13 @@ perl -pi -e 's/(id\s*\(?\s*["\x27]com\.android\.application["\x27]\s*\)?\s*versi
 perl -pi -e 's/com\.android\.tools\.build:gradle:[0-9.]+/com.android.tools.build:gradle:$ENV{AGP_VERSION}/' android/build.gradle*
 perl -pi -e 's{gradle-[0-9.]+-(all|bin)\.zip}{gradle-$ENV{GRADLE_VERSION}-all.zip}' android/gradle/wrapper/gradle-wrapper.properties
 export AGP_VERSION GRADLE_VERSION
+# Kotlin-Plugin anheben. Aktuelle AndroidX-Bibliotheken sind mit Kotlin 2.x kompiliert,
+# das Template-Plugin 1.8.22 bricht mit "was compiled with an incompatible version of Kotlin".
+KOTLIN_VERSION="2.1.0"
+export KOTLIN_VERSION
+perl -pi -e 's/(org\.jetbrains\.kotlin\.android["\x27]?\s*\)?\s*version\s*)["\x27][0-9.]+["\x27]/$1"$ENV{KOTLIN_VERSION}"/' android/settings.gradle*
+perl -pi -e 's/(ext\.kotlin_version\s*=\s*)["\x27][0-9.]+["\x27]/$1"$ENV{KOTLIN_VERSION}"/' android/build.gradle*
+perl -pi -e 's/(kotlin-gradle-plugin:)[0-9.]+/${1}$ENV{KOTLIN_VERSION}/' android/build.gradle*
 # Target-SDK: Google Play verlangt für Updates die jeweils aktuelle API-Stufe.
 # Stand Dezember 2026: 36. Bitte in der Play Console die aktuelle Anforderung prüfen.
 TARGET_SDK="${TARGET_SDK:-36}"
