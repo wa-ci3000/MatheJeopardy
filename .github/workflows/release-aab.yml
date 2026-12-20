@@ -1,0 +1,150 @@
+name: Release AAB
+
+# Baut den Android App Bundle (.aab) und veröffentlicht ihn als GitHub Release.
+# Auslöser:
+#   - Push eines Tags der Form v1.2.3 (oder v1.2.3-beta.1 für Vorabversionen)
+#   - manuell über "Run workflow" mit einem Tag
+#
+# Die AAB ist bewusst UNSIGNIERT. Signieren lokal mit scripts/sign_release.sh.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release-Tag, z. B. v1.0.0 (wird am gewählten Branch angelegt, falls neu)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-aab-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.27.4'
+
+jobs:
+  release-aab:
+    name: AAB bauen und als Release veröffentlichen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tag ermitteln und prüfen
+        id: tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$REF_NAME"
+          fi
+          if ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$'; then
+            echo "::error::Ungültiger Tag '$TAG'. Erwartet wird z. B. v1.0.0 oder v1.0.0-beta.1"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release-Tag: $TAG"
+
+      - uses: actions/checkout@v4
+
+      - name: Versionsnummer in pubspec.yaml mit Tag abgleichen
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          PUB_VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+          TAG_BASE="${TAG#v}"
+          TAG_BASE="${TAG_BASE%%-*}"
+          echo "pubspec.yaml: $PUB_VERSION, Tag: $TAG_BASE"
+          if [ "$PUB_VERSION" != "$TAG_BASE" ]; then
+            echo "::error::pubspec.yaml hat Version $PUB_VERSION, der Tag gehört zu $TAG_BASE. Vor dem Tagging die Version in pubspec.yaml anpassen."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Plattformprojekte erzeugen (falls noch nicht vorhanden)
+        run: bash scripts/create_platforms.sh
+        env:
+          ADMOB_ANDROID_APP_ID: ${{ secrets.ADMOB_ANDROID_APP_ID }}
+
+      - name: Abhängigkeiten laden
+        run: flutter pub get
+
+      - name: Inhalte prüfen
+        run: python3 tools/validate_content.py
+
+      - name: Tests
+        run: flutter test
+
+      - name: App Bundle bauen (unsigniert, Zielgruppe 16+, nur Kapitel 1 kostenlos)
+        env:
+          ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
+        run: flutter build appbundle --release --dart-define=ADMOB_REWARDED_ANDROID=$ADMOB_REWARDED_ANDROID
+
+      - name: Dateien für das Release vorbereiten
+        id: files
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          SRC=build/app/outputs/bundle/release/app-release.aab
+          test -f "$SRC" || { echo "::error::AAB wurde nicht erzeugt: $SRC"; exit 1; }
+          OUT="MatheJeopardy-${TAG}-unsigned.aab"
+          cp "$SRC" "$OUT"
+          sha256sum "$OUT" > "$OUT.sha256"
+          echo "aab=$OUT" >> "$GITHUB_OUTPUT"
+          cat "$OUT.sha256"
+
+      - name: Release erstellen oder aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          AAB: ${{ steps.files.outputs.aab }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          cat > release-notes.md <<NOTES
+          ## MatheJeopardy ${TAG}
+
+          **Unsignierter Android App Bundle** (\`${AAB}\`) für Google Play.
+
+          - Kapitel 1 ist kostenlos. Kapitel 2 bis 4 werden durch Kauf oder 5 Werbungen freigeschaltet.
+          - Zielgruppe 16+, Werbung ist nicht personalisiert.
+
+          ### Vor dem Upload
+          1. AAB herunterladen und Prüfsumme kontrollieren: \`sha256sum -c ${AAB}.sha256\`
+          2. Lokal signieren: \`bash scripts/sign_release.sh ${AAB}\` (entsteht als \`*-signed.aab\`)
+          3. Die signierte Datei in der Play Console hochladen.
+
+          Die Datei ist unsigniert. Ohne Signatur lässt Google Play sie nicht zu.
+          NOTES
+
+          PRE_FLAG=""
+          case "$TAG" in *-*) PRE_FLAG="--prerelease" ;; esac
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG existiert bereits, Dateien werden ersetzt."
+            gh release upload "$TAG" "$AAB" "$AAB.sha256" --clobber
+          else
+            gh release create "$TAG" "$AAB" "$AAB.sha256" \
+              --title "MatheJeopardy $TAG" \
+              --notes-file release-notes.md \
+              --target "$TARGET_SHA" \
+              $PRE_FLAG
+          fi
+
+          gh release view "$TAG" --json url --jq '.url'

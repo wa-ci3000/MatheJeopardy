@@ -26,7 +26,8 @@ scripts/create_platforms.sh  Erzeugt android/ und ios/ (inkl. Xcode-Projekt) und
 scripts/sign_release.sh      Signiert unsignierte AAB/APK lokal mit deinem Upload-Keystore
 tools/validate_content.py    Prüft alle Inhalte
 tools/build_legal_html.py    Erzeugt docs/*.html aus assets/legal/*.md
-.github/workflows/build.yml  CI: Debug-APK, Release-APK (unsigniert), AAB (unsigniert), iOS-Archiv
+.github/workflows/build.yml  CI bei jedem Push: Debug-APK, Release-APK, AAB, iOS-Archiv (Artefakte)
+.github/workflows/release-aab.yml  Tag v* → unsignierte AAB als GitHub Release
 ```
 
 ## Builds
@@ -62,6 +63,25 @@ Auf dem Mac danach `open ios/Runner.xcworkspace` in Xcode öffnen, Team und Sign
 `create_platforms.sh` setzt außerdem: Internet-Berechtigung, AdMob-App-ID, minSdk 23, Target-SDK 36 (`TARGET_SDK` überschreibbar), iOS-Mindestversion 13.0, Bundle-ID `de.mathejeopardy.app` und den Release-Build ohne Debug-Signatur.
 
 Prüfe in der Play Console die aktuell verlangte Target-API. Wenn der Build mit API 36 scheitert, muss Flutter auf eine neuere Version angehoben und der CI-Pin angepasst werden.
+
+## Release erstellen (AAB auf GitHub)
+
+Der Workflow `.github/workflows/release-aab.yml` baut den AAB und veröffentlicht ihn als GitHub Release.
+
+1. In `pubspec.yaml` die Version anpassen, z. B. `version: 1.1.0+2`. Der Teil vor dem `+` muss zum Tag passen, die Zahl nach dem `+` (versionCode) muss bei jedem Upload größer sein.
+2. Tag setzen und pushen:
+   ```bash
+   git tag v1.1.0
+   git push origin v1.1.0
+   ```
+   Oder manuell: GitHub → Actions → „Release AAB“ → „Run workflow“ und den Tag eintragen.
+3. Der Workflow prüft Tag und `pubspec.yaml`, baut die AAB und lädt `MatheJeopardy-v1.1.0-unsigned.aab` samt SHA-256-Datei ins Release.
+4. Tags mit Bindestrich (z. B. `v1.1.0-beta.1`) werden als Vorabversion markiert.
+5. Die AAB herunterladen, mit `scripts/sign_release.sh` signieren und in der Play Console hochladen.
+
+Ein bereits existierendes Release wird aktualisiert: die Dateien werden ersetzt.
+
+Voraussetzungen: Secret `ADMOB_ANDROID_APP_ID` (optional, sonst Test-ID) und `ADMOB_REWARDED_ANDROID` (optional, sonst Test-ID). Die Berechtigung `contents: write` ist im Workflow gesetzt, weitere Zugangsdaten braucht es nicht.
 
 ## Lokal signieren
 
