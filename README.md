@@ -28,6 +28,7 @@ tools/validate_content.py    Prüft alle Inhalte
 tools/build_legal_html.py    Erzeugt docs/*.html aus assets/legal/*.md
 .github/workflows/build.yml  CI bei jedem Push: Debug-APK, Release-APK, AAB, iOS-Archiv (Artefakte)
 .github/workflows/release-aab.yml  Tag v* → unsignierte AAB als GitHub Release
+.github/workflows/release-debug-apk.yml  Tag debug-v* → Debug-APK (alles frei) als Pre-Release
 ```
 
 ## Builds
@@ -82,6 +83,14 @@ Der Workflow `.github/workflows/release-aab.yml` baut den AAB und veröffentlich
 Ein bereits existierendes Release wird aktualisiert: die Dateien werden ersetzt.
 
 Voraussetzungen: Secret `ADMOB_ANDROID_APP_ID` (optional, sonst Test-ID) und `ADMOB_REWARDED_ANDROID` (optional, sonst Test-ID). Die Berechtigung `contents: write` ist im Workflow gesetzt, weitere Zugangsdaten braucht es nicht.
+
+## Debug-APK als Pre-Release (alle Kapitel frei)
+
+Der Workflow `.github/workflows/release-debug-apk.yml` baut eine Debug-APK, in der alle Kapitel freigeschaltet sind, und veröffentlicht sie als Pre-Release.
+
+- Tag im Format `debug-v1.1.0` pushen oder den Workflow manuell starten („Release Debug-APK“).
+- Die Version in `pubspec.yaml` muss zum Tag passen.
+- Der Tag beginnt mit `debug-`, damit der AAB-Workflow (`v*`) nicht mitläuft.
 
 ## Lokal signieren
 

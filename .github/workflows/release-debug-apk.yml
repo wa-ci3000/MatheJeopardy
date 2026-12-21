@@ -1,0 +1,151 @@
+name: Release Debug-APK
+
+# Baut eine Debug-APK, in der ALLE Kapitel freigeschaltet sind (kDebugMode),
+# und veröffentlicht sie als Pre-Release auf GitHub.
+# Auslöser:
+#   - Push eines Tags der Form debug-v1.2.3
+#   - manuell über "Run workflow" mit einem Tag
+#
+# Die Debug-APK ist für Tests gedacht und nicht für den Store.
+
+on:
+  push:
+    tags:
+      - 'debug-v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag, z. B. debug-v1.1.0 (Version muss zu pubspec.yaml passen)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-debug-apk-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.27.4'
+
+jobs:
+  release-debug-apk:
+    name: Debug-APK bauen und als Pre-Release veröffentlichen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tag ermitteln und prüfen
+        id: tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$REF_NAME"
+          fi
+          if ! echo "$TAG" | grep -Eq '^debug-v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$'; then
+            echo "::error::Ungültiger Tag '$TAG'. Erwartet wird z. B. debug-v1.1.0"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release-Tag: $TAG"
+
+      - uses: actions/checkout@v4
+
+      - name: Versionsnummer in pubspec.yaml mit Tag abgleichen
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          PUB_VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/')
+          TAG_VER="${TAG#debug-v}"
+          TAG_BASE="${TAG_VER%%-*}"
+          echo "pubspec.yaml: $PUB_VERSION, Tag: $TAG_BASE"
+          if [ "$PUB_VERSION" != "$TAG_BASE" ]; then
+            echo "::error::pubspec.yaml hat Version $PUB_VERSION, der Tag gehört zu $TAG_BASE."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Gradle-Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-agp891-${{ runner.os }}
+          restore-keys: |
+            gradle-android-agp891-
+
+      - name: Plattformprojekte erzeugen (falls noch nicht vorhanden)
+        run: bash scripts/create_platforms.sh
+        env:
+          ADMOB_ANDROID_APP_ID: ${{ secrets.ADMOB_ANDROID_APP_ID }}
+
+      - name: Abhängigkeiten laden
+        run: flutter pub get
+
+      - name: Inhalte prüfen
+        run: python3 tools/validate_content.py
+
+      - name: Tests
+        run: flutter test
+
+      - name: Debug-APK bauen (alle Kapitel freigeschaltet)
+        run: bash scripts/retry.sh 4 90 flutter build apk --debug
+
+      - name: Dateien für das Release vorbereiten
+        id: files
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          SRC=build/app/outputs/flutter-apk/app-debug.apk
+          test -f "$SRC" || { echo "::error::Debug-APK wurde nicht erzeugt: $SRC"; exit 1; }
+          OUT="MatheJeopardy-${TAG}-debug.apk"
+          cp "$SRC" "$OUT"
+          sha256sum "$OUT" > "$OUT.sha256"
+          echo "apk=$OUT" >> "$GITHUB_OUTPUT"
+          cat "$OUT.sha256"
+
+      - name: Pre-Release erstellen oder aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          APK: ${{ steps.files.outputs.apk }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          cat > release-notes.md <<NOTES
+          ## MatheJeopardy ${TAG} – Debug-Build
+
+          **Debug-APK** (\`${APK}\`) mit **allen Kapiteln freigeschaltet** (Klassen 5 bis 10).
+
+          - Nur zum Testen. Nicht für Google Play oder den App Store.
+          - Die APK ist mit dem Debug-Schlüssel signiert und lässt sich direkt installieren.
+          - Installation: APK auf das Android-Gerät laden, „Installation aus unbekannten Quellen“ erlauben und öffnen.
+          - Prüfsumme: \`sha256sum -c ${APK}.sha256\`
+          NOTES
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG existiert bereits, Dateien werden ersetzt."
+            gh release upload "$TAG" "$APK" "$APK.sha256" --clobber
+          else
+            gh release create "$TAG" "$APK" "$APK.sha256" \
+              --title "MatheJeopardy $TAG (Debug, alles frei)" \
+              --notes-file release-notes.md \
+              --target "$TARGET_SHA" \
+              --prerelease
+          fi
+
+          gh release view "$TAG" --json url --jq '.url'
