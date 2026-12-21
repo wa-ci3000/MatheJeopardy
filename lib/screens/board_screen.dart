@@ -19,7 +19,7 @@ class BoardScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: Text('Kapitel ${chapter.number}'),
+          title: Text('Klasse ${chapter.grade}'),
           actions: [
             IconButton(
               icon: const Icon(Icons.groups),

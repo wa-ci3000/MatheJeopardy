@@ -1,0 +1,59 @@
+{
+  "id": "ch06_brueche_dezimalzahlen",
+  "grade": 6,
+  "number": 6,
+  "title": "Brüche, Dezimalzahlen & rationale Zahlen",
+  "subtitle": "Erweitern, Kürzen, Rechnen mit Brüchen und Dezimalzahlen",
+  "categories": [
+    {
+      "name": "Brüche erweitern & kürzen",
+      "questions": [
+        {"value": 1, "question": "Erweitere 2/3 mit 4.", "answer": "8/12"},
+        {"value": 2, "question": "Kürze 18/24 so weit wie möglich.", "answer": "3/4"},
+        {"value": 3, "question": "Erweitere 3/5 auf den Nenner 20.", "answer": "12/20"},
+        {"value": 4, "question": "Kürze 84/126 vollständig.", "answer": "2/3, denn ggT(84, 126) = 42."},
+        {"value": 5, "question": "Welche der Brüche 4/6, 2/3, 6/8 und 5/6 sind gleich groß?", "answer": "4/6 und 2/3 sind gleich (beide = 2/3). 6/8 = 3/4 und 5/6 sind verschieden."}
+      ]
+    },
+    {
+      "name": "Brüche addieren & subtrahieren",
+      "questions": [
+        {"value": 1, "question": "Berechne 1/4 + 1/4.", "answer": "1/2"},
+        {"value": 2, "question": "Berechne 2/3 + 1/6.", "answer": "5/6, denn 4/6 + 1/6 = 5/6."},
+        {"value": 3, "question": "Berechne 3/4 − 1/3.", "answer": "5/12, denn 9/12 − 4/12 = 5/12."},
+        {"value": 4, "question": "Berechne 1 1/2 + 2 3/4.", "answer": "4 1/4 (oder 17/4)"},
+        {"value": 5, "question": "Berechne 5/6 − 3/8.", "answer": "11/24, denn 20/24 − 9/24 = 11/24."}
+      ]
+    },
+    {
+      "name": "Brüche multiplizieren & dividieren",
+      "questions": [
+        {"value": 1, "question": "Berechne 2/3 · 3/4.", "answer": "1/2"},
+        {"value": 2, "question": "Berechne 3/5 · 10.", "answer": "6"},
+        {"value": 3, "question": "Berechne 2/3 : 4/9.", "answer": "3/2, denn 2/3 · 9/4 = 18/12 = 3/2."},
+        {"value": 4, "question": "Wie viel sind 3/4 von 52 €?", "answer": "39 €"},
+        {"value": 5, "question": "Wie lang ist 3/8 von 2,4 m?", "answer": "0,9 m"}
+      ]
+    },
+    {
+      "name": "Rationale Zahlen",
+      "questions": [
+        {"value": 1, "question": "Welche Zahl liegt auf der Zahlengerade 3 Einheiten links von 1?", "answer": "−2"},
+        {"value": 2, "question": "Berechne −7 + 12.", "answer": "5"},
+        {"value": 3, "question": "Berechne −4 − (−9).", "answer": "5, denn −4 + 9 = 5."},
+        {"value": 4, "question": "Berechne (−3) · (−6).", "answer": "18. Minus mal Minus ergibt Plus."},
+        {"value": 5, "question": "Berechne −24 : 4 + (−2) · 5.", "answer": "−16, denn −6 + (−10) = −16."}
+      ]
+    },
+    {
+      "name": "Dezimalzahlen",
+      "questions": [
+        {"value": 1, "question": "Schreibe 7/10 + 3/100 als Dezimalzahl.", "answer": "0,73"},
+        {"value": 2, "question": "Berechne 3,4 + 2,57.", "answer": "5,97"},
+        {"value": 3, "question": "Berechne 4,5 · 0,6.", "answer": "2,7"},
+        {"value": 4, "question": "Berechne 7,2 : 0,4.", "answer": "18"},
+        {"value": 5, "question": "Schreibe 3/8 als Dezimalzahl.", "answer": "0,375"}
+      ]
+    }
+  ]
+}

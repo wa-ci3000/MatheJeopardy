@@ -24,7 +24,10 @@ class ContentRepository {
       final raw = await rootBundle.loadString('assets/content/$file');
       chapters.add(Chapter.fromJson(jsonDecode(raw) as Map<String, dynamic>));
     }
-    chapters.sort((a, b) => a.number.compareTo(b.number));
+    chapters.sort((a, b) {
+      final byGrade = a.grade.compareTo(b.grade);
+      return byGrade != 0 ? byGrade : a.number.compareTo(b.number);
+    });
 
     _cache = chapters;
     return chapters;

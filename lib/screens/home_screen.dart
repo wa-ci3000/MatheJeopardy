@@ -87,11 +87,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
                   const _Header(),
-                  for (final chapter in chapters)
-                    _ChapterCard(
-                      chapter: chapter,
-                      unlocked: UnlockService.instance.isUnlocked(chapter.id),
-                    ),
+                  for (final group in _groupByGrade(chapters).entries) ...[
+                    _GradeHeader(grade: group.key),
+                    for (final chapter in group.value)
+                      _ChapterCard(
+                        chapter: chapter,
+                        unlocked: UnlockService.instance.isUnlocked(chapter.id),
+                      ),
+                  ],
                   const SizedBox(height: 8),
                   const Text(
                     'Kapitel 1 ist kostenlos. Weitere Kapitel kannst du einmal kaufen oder durch 5 Werbungen freischalten.',
@@ -102,6 +105,35 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+Map<int, List<Chapter>> _groupByGrade(List<Chapter> chapters) {
+  final groups = <int, List<Chapter>>{};
+  for (final chapter in chapters) {
+    groups.putIfAbsent(chapter.grade, () => []).add(chapter);
+  }
+  return groups;
+}
+
+class _GradeHeader extends StatelessWidget {
+  const _GradeHeader({required this.grade});
+
+  final int grade;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 10),
+      child: Text(
+        'Klasse $grade',
+        style: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w900,
+          color: AppColors.accent,
         ),
       ),
     );
@@ -128,7 +160,7 @@ class _Header extends StatelessWidget {
           ),
           SizedBox(height: 4),
           Text(
-            'Mathe-Quiz wie bei Jeopardy · Klasse 10 Gymnasium BW',
+            'Mathe-Quiz wie bei Jeopardy · Klasse 5 bis 10 · Gymnasium BW',
             style: TextStyle(color: Colors.white70, fontSize: 15),
           ),
         ],
@@ -181,14 +213,7 @@ class _ChapterCard extends StatelessWidget {
                   CircleAvatar(
                     radius: 24,
                     backgroundColor: ink.withValues(alpha: 0.15),
-                    child: Text(
-                      '${chapter.number}',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                        color: ink,
-                      ),
-                    ),
+                    child: Icon(Icons.calculate, color: ink),
                   ),
                   const SizedBox(width: 14),
                   Expanded(

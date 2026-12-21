@@ -23,9 +23,11 @@ def check_chapter(path: Path, errors: list[str]) -> dict | None:
         errors.append(f"{path.name}: ungültiges JSON ({exc})")
         return None
 
-    for key in ("id", "number", "title", "subtitle", "categories"):
+    for key in ("id", "grade", "number", "title", "subtitle", "categories"):
         if key not in data:
             errors.append(f"{path.name}: Feld '{key}' fehlt")
+    if not isinstance(data.get("grade"), int) or not 5 <= data["grade"] <= 10:
+        errors.append(f"{path.name}: grade muss eine Zahl von 5 bis 10 sein")
     if not data.get("categories"):
         errors.append(f"{path.name}: keine Kategorien")
         return data

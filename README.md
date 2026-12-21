@@ -1,13 +1,13 @@
 # MatheJeopardy
 
-Mathe-Quiz im Jeopardy-Stil für Klasse 10 am Gymnasium Baden-Württemberg.
-Eine Flutter-App für **Android** und **iOS**, Zielgruppe **16+**.
+Mathe-Quiz im Jeopardy-Stil für Klasse 5 bis 10 am Gymnasium Baden-Württemberg.
+Eine Flutter-App für **Android** und **iOS**, Zielgruppe **16+**, Inhalte für die Klassen 5 bis 10.
 
 - **Kapitel 1** (Ganzrationale Funktionen, 35 Fragen aus dem Original-Spielfeld) ist kostenlos.
-- **Kapitel 2–4** (Trigonometrische Funktionen, Binomialverteilung, Einführung in die Differentialrechnung) werden freigeschaltet durch
+- **Kapitel 2 bis 9** (Klasse 10: Trigonometrie, Binomialverteilung, Differentialrechnung; Klassen 5 bis 9: Brüche, Prozente, Potenzen, Pythagoras, quadratische Funktionen u. a.) werden freigeschaltet durch
   - **Kauf** (Nicht-Verbrauchsprodukt) oder
   - **5 vollständig angesehene Werbungen**.
-- Ein Kauf „Alle Kapitel“ ist vorbereitet.
+- Insgesamt 9 Kapitel mit 235 Fragen für die Klassen 5 bis 10. Ein Kauf „Alle Kapitel“ ist vorbereitet.
 - **Werbung ist nicht personalisiert.** Es gibt keine Konten, keine Analyse-Dienste und keine Tracking-Erlaubnis.
 
 ## Projektstruktur
@@ -121,7 +121,12 @@ Als **Nicht-Verbrauchsprodukte** mit exakt diesen IDs anlegen:
 | `unlock_ch02_trigonometrie` | 1,99 € |
 | `unlock_ch03_binomialverteilung` | 1,99 € |
 | `unlock_ch04_differentialrechnung` | 1,99 € |
-| `unlock_alle_kapitel` | 4,99 € |
+| `unlock_ch05_natuerliche_zahlen` | 1,99 € |
+| `unlock_ch06_brueche_dezimalzahlen` | 1,99 € |
+| `unlock_ch07_prozent_gleichungen` | 1,99 € |
+| `unlock_ch08_potenzen_pythagoras` | 1,99 € |
+| `unlock_ch09_quadratisch_aehnlich` | 1,99 € |
+| `unlock_alle_kapitel` | 9,99 € |
 
 ### Datenschutz-Webseite
 GitHub → Repo → Settings → Pages → Source: „Deploy from a branch“, Branch `main`, Ordner `/docs`.

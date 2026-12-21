@@ -3,6 +3,11 @@
     "ch01_ganzrationale_funktionen.json",
     "ch02_trigonometrie.json",
     "ch03_binomialverteilung.json",
-    "ch04_differentialrechnung.json"
+    "ch04_differentialrechnung.json",
+    "ch05_natuerliche_zahlen.json",
+    "ch06_brueche_dezimalzahlen.json",
+    "ch07_prozent_gleichungen.json",
+    "ch08_potenzen_pythagoras.json",
+    "ch09_quadratisch_aehnlich.json"
   ]
 }

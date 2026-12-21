@@ -1,0 +1,59 @@
+{
+  "id": "ch07_prozent_gleichungen",
+  "grade": 7,
+  "number": 7,
+  "title": "Prozent, Zuordnungen & Gleichungen",
+  "subtitle": "Prozentrechnung, Terme, lineare Gleichungen, Winkel",
+  "categories": [
+    {
+      "name": "Prozentrechnung",
+      "questions": [
+        {"value": 1, "question": "Wie viel sind 25 % von 80?", "answer": "20"},
+        {"value": 2, "question": "Ein Preis von 40 € steigt um 15 %. Wie hoch ist der neue Preis?", "answer": "46 €, denn 40 · 1,15 = 46."},
+        {"value": 3, "question": "Wie viel Prozent sind 18 von 72?", "answer": "25 %, denn 18 : 72 = 0,25."},
+        {"value": 4, "question": "Ein Artikel kostet nach 20 % Rabatt 64 €. Wie teuer war er vorher?", "answer": "80 €, denn 64 : 0,8 = 80."},
+        {"value": 5, "question": "Nach einer Erhöhung um 12 % kostet ein Produkt 112 €. Wie teuer war es vorher?", "answer": "100 €, denn 112 : 1,12 = 100."}
+      ]
+    },
+    {
+      "name": "Zuordnungen",
+      "questions": [
+        {"value": 1, "question": "5 kg Äpfel kosten 9,50 €. Was kosten 2 kg?", "answer": "3,80 €, denn 9,50 : 5 · 2 = 3,80."},
+        {"value": 2, "question": "4 Arbeiter brauchen 6 Tage. Wie viele Tage brauchen 8 Arbeiter bei gleicher Arbeit?", "answer": "3 Tage. Die Zuordnung ist antiproportional, denn 4 · 6 = 24 und 24 : 8 = 3."},
+        {"value": 3, "question": "Ein Auto fährt 3 Stunden mit 60 km/h. Wie weit kommt es in derselben Zeit mit 80 km/h?", "answer": "240 km"},
+        {"value": 4, "question": "Eine proportionale Zuordnung hat x = 2 und y = 7. Wie groß ist y bei x = 5?", "answer": "17,5, denn 7 : 2 · 5 = 17,5."},
+        {"value": 5, "question": "Ein Becken wird mit 20 l pro Minute in 30 Minuten gefüllt. Wie lange braucht es mit 40 l pro Minute?", "answer": "15 Minuten, denn das Volumen ist 600 l und 600 : 40 = 15."}
+      ]
+    },
+    {
+      "name": "Terme mit Variablen",
+      "questions": [
+        {"value": 1, "question": "Vereinfache 3x + 5x − 2x.", "answer": "6x"},
+        {"value": 2, "question": "Vereinfache 4(a + 3) − 2a.", "answer": "2a + 12"},
+        {"value": 3, "question": "Berechne 3a − 2b für a = 4 und b = 7.", "answer": "−2, denn 12 − 14 = −2."},
+        {"value": 4, "question": "Vereinfache −(x − 5) + 2(x + 1).", "answer": "x + 7"},
+        {"value": 5, "question": "Vereinfache 5(2x − 3) − 3(x + 4).", "answer": "7x − 27"}
+      ]
+    },
+    {
+      "name": "Lineare Gleichungen",
+      "questions": [
+        {"value": 1, "question": "Löse x + 7 = 12.", "answer": "x = 5"},
+        {"value": 2, "question": "Löse 3x = 27.", "answer": "x = 9"},
+        {"value": 3, "question": "Löse 2x − 5 = 11.", "answer": "x = 8"},
+        {"value": 4, "question": "Löse 4(x − 2) = 2x + 6.", "answer": "x = 7, denn 4x − 8 = 2x + 6 führt auf 2x = 14."},
+        {"value": 5, "question": "Löse 3(x + 1) − 2 = 5x − 4.", "answer": "x = 2,5, denn 3x + 1 = 5x − 4 führt auf −2x = −5."}
+      ]
+    },
+    {
+      "name": "Winkelbeziehungen",
+      "questions": [
+        {"value": 1, "question": "Wie nennt man zwei Winkel, deren Summe 90° ergibt?", "answer": "Komplementärwinkel (Ergänzungswinkel zu 90°)"},
+        {"value": 2, "question": "Zwei Geraden schneiden sich. Welche Winkel sind gleich groß?", "answer": "Scheitelwinkel sind gleich groß."},
+        {"value": 3, "question": "Ein Winkel misst 65°. Wie groß ist sein Nebenwinkel?", "answer": "115°, denn 180° − 65° = 115°."},
+        {"value": 4, "question": "In einem Dreieck sind zwei Winkel 47° und 68° groß. Wie groß ist der dritte Winkel?", "answer": "65°, denn 180° − 47° − 68° = 65°."},
+        {"value": 5, "question": "Zwei parallele Geraden bilden einen Stufenwinkel von 110°. Wie groß ist der Wechselwinkel?", "answer": "110°. Stufen- und Wechselwinkel sind bei parallelen Geraden gleich groß."}
+      ]
+    }
+  ]
+}

@@ -48,6 +48,7 @@ class Category {
 class Chapter {
   const Chapter({
     required this.id,
+    required this.grade,
     required this.number,
     required this.title,
     required this.subtitle,
@@ -55,6 +56,7 @@ class Chapter {
   });
 
   final String id;
+  final int grade;
   final int number;
   final String title;
   final String subtitle;
@@ -65,6 +67,7 @@ class Chapter {
 
   factory Chapter.fromJson(Map<String, dynamic> json) => Chapter(
         id: json['id'] as String,
+        grade: json['grade'] as int,
         number: json['number'] as int,
         title: json['title'] as String,
         subtitle: json['subtitle'] as String,
