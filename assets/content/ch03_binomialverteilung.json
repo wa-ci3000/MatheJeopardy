@@ -8,51 +8,334 @@
     {
       "name": "Bernoulli-Kette",
       "questions": [
-        {"value": 1, "question": "Eine Münze wird 3-mal geworfen. Wie viele Ergebnisse gibt es insgesamt?", "answer": "2³ = 8 Ergebnisse"},
-        {"value": 2, "question": "Ein Würfel wird 2-mal geworfen. Wie groß ist die Wahrscheinlichkeit, zweimal eine 6 zu werfen?", "answer": "(1/6)² = 1/36 ≈ 2,8 %"},
-        {"value": 3, "question": "Was ist ein Bernoulli-Experiment?", "answer": "Ein Zufallsexperiment mit genau zwei Ausgängen: Treffer (mit Wahrscheinlichkeit p) und Niete (mit Wahrscheinlichkeit 1 − p)."},
-        {"value": 4, "question": "Wann spricht man von einer Bernoulli-Kette der Länge n?", "answer": "Wenn ein Bernoulli-Experiment n-mal unabhängig voneinander wiederholt wird."},
-        {"value": 5, "question": "Ein Versuch hat die Trefferwahrscheinlichkeit p = 0,3. Wie groß ist die Wahrscheinlichkeit, bei 10 Versuchen nur Nieten zu erzielen?", "answer": "(1 − 0,3)¹⁰ = 0,7¹⁰ ≈ 0,0282, also etwa 2,8 %."}
+        {
+          "value": 1,
+          "question": "Eine Münze wird 3-mal geworfen. Wie viele Ergebnisse gibt es insgesamt?",
+          "answer": "2³ = 8 Ergebnisse",
+          "input": {
+            "type": "number",
+            "values": [
+              8.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Ein Würfel wird 2-mal geworfen. Wie groß ist die Wahrscheinlichkeit, zweimal eine 6 zu werfen?",
+          "answer": "(1/6)² = 1/36 ≈ 2,8 %",
+          "input": {
+            "type": "number",
+            "values": [
+              0.027777777777777776
+            ],
+            "tolerance": 0.0005,
+            "question": "Wie groß ist die Wahrscheinlichkeit, bei zwei Würfen zweimal eine 6 zu werfen? (Bruch oder Dezimalzahl)"
+          }
+        },
+        {
+          "value": 3,
+          "question": "Was ist ein Bernoulli-Experiment?",
+          "answer": "Ein Zufallsexperiment mit genau zwei Ausgängen: Treffer (mit Wahrscheinlichkeit p) und Niete (mit Wahrscheinlichkeit 1 − p).",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001,
+            "question": "Wie viele Ausgänge hat ein Bernoulli-Experiment? (Zahl)"
+          }
+        },
+        {
+          "value": 4,
+          "question": "Wann spricht man von einer Bernoulli-Kette der Länge n?",
+          "answer": "Wenn ein Bernoulli-Experiment n-mal unabhängig voneinander wiederholt wird.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "n"
+            ],
+            "question": "Wie oft wird das Bernoulli-Experiment bei einer Bernoulli-Kette der Länge n durchgeführt? (Buchstabe)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Ein Versuch hat die Trefferwahrscheinlichkeit p = 0,3. Wie groß ist die Wahrscheinlichkeit, bei 10 Versuchen nur Nieten zu erzielen?",
+          "answer": "(1 − 0,3)¹⁰ = 0,7¹⁰ ≈ 0,0282, also etwa 2,8 %.",
+          "input": {
+            "type": "number",
+            "values": [
+              0.028247524899999984
+            ],
+            "tolerance": 0.0005
+          }
+        }
       ]
     },
     {
       "name": "Binomialkoeffizient",
       "questions": [
-        {"value": 1, "question": "Berechne (5 über 2).", "answer": "10"},
-        {"value": 2, "question": "Berechne (6 über 0).", "answer": "1"},
-        {"value": 3, "question": "Berechne (7 über 3).", "answer": "35"},
-        {"value": 4, "question": "Berechne (8 über 5).", "answer": "56"},
-        {"value": 5, "question": "Wie viele Möglichkeiten gibt es, bei 10 Versuchen genau 4 Treffer zu erzielen?", "answer": "(10 über 4) = 210"}
+        {
+          "value": 1,
+          "question": "Berechne (5 über 2).",
+          "answer": "10",
+          "input": {
+            "type": "number",
+            "values": [
+              10.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Berechne (6 über 0).",
+          "answer": "1",
+          "input": {
+            "type": "number",
+            "values": [
+              1.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Berechne (7 über 3).",
+          "answer": "35",
+          "input": {
+            "type": "number",
+            "values": [
+              35.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Berechne (8 über 5).",
+          "answer": "56",
+          "input": {
+            "type": "number",
+            "values": [
+              56.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 5,
+          "question": "Wie viele Möglichkeiten gibt es, bei 10 Versuchen genau 4 Treffer zu erzielen?",
+          "answer": "(10 über 4) = 210",
+          "input": {
+            "type": "number",
+            "values": [
+              210.0
+            ],
+            "tolerance": 0.001
+          }
+        }
       ]
     },
     {
       "name": "Wahrscheinlichkeit P(X = k)",
       "questions": [
-        {"value": 1, "question": "Eine faire Münze wird 4-mal geworfen. Wie groß ist die Wahrscheinlichkeit für genau 2-mal Zahl?", "answer": "P(X = 2) = (4 über 2) · (1/2)² · (1/2)² = 6/16 = 3/8 = 0,375"},
-        {"value": 2, "question": "Ein Würfel wird 3-mal geworfen. Mit welcher Wahrscheinlichkeit erhält man genau eine 6?", "answer": "P(X = 1) = 3 · (1/6) · (5/6)² = 25/72 ≈ 0,347"},
-        {"value": 3, "question": "Eine Binomialverteilung mit n = 5 und p = 0,2 ist gegeben. Berechne P(X = 0).", "answer": "P(X = 0) = 0,8⁵ = 0,32768 ≈ 0,328"},
-        {"value": 4, "question": "Bei 4 Fragen mit je 4 Antwortmöglichkeiten wird jeweils zufällig geraten. Wie groß ist die Wahrscheinlichkeit, genau eine Frage richtig zu haben?", "answer": "P(X = 1) = (4 über 1) · (1/4) · (3/4)³ = 27/64 ≈ 0,422"},
-        {"value": 5, "question": "Für n = 10 und p = 0,5: Berechne P(X = 5).", "answer": "P(X = 5) = (10 über 5) · 0,5¹⁰ = 252/1024 = 63/256 ≈ 0,246"}
+        {
+          "value": 1,
+          "question": "Eine faire Münze wird 4-mal geworfen. Wie groß ist die Wahrscheinlichkeit für genau 2-mal Zahl?",
+          "answer": "P(X = 2) = (4 über 2) · (1/2)² · (1/2)² = 6/16 = 3/8 = 0,375",
+          "input": {
+            "type": "number",
+            "values": [
+              0.375
+            ],
+            "tolerance": 0.0005
+          }
+        },
+        {
+          "value": 2,
+          "question": "Ein Würfel wird 3-mal geworfen. Mit welcher Wahrscheinlichkeit erhält man genau eine 6?",
+          "answer": "P(X = 1) = 3 · (1/6) · (5/6)² = 25/72 ≈ 0,347",
+          "input": {
+            "type": "number",
+            "values": [
+              0.3472222222222222
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Eine Binomialverteilung mit n = 5 und p = 0,2 ist gegeben. Berechne P(X = 0).",
+          "answer": "P(X = 0) = 0,8⁵ = 0,32768 ≈ 0,328",
+          "input": {
+            "type": "number",
+            "values": [
+              0.32768
+            ],
+            "tolerance": 0.0005
+          }
+        },
+        {
+          "value": 4,
+          "question": "Bei 4 Fragen mit je 4 Antwortmöglichkeiten wird jeweils zufällig geraten. Wie groß ist die Wahrscheinlichkeit, genau eine Frage richtig zu haben?",
+          "answer": "P(X = 1) = (4 über 1) · (1/4) · (3/4)³ = 27/64 ≈ 0,422",
+          "input": {
+            "type": "number",
+            "values": [
+              0.421875
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 5,
+          "question": "Für n = 10 und p = 0,5: Berechne P(X = 5).",
+          "answer": "P(X = 5) = (10 über 5) · 0,5¹⁰ = 252/1024 = 63/256 ≈ 0,246",
+          "input": {
+            "type": "number",
+            "values": [
+              0.24609375
+            ],
+            "tolerance": 0.0005
+          }
+        }
       ]
     },
     {
       "name": "Kumulierte Wahrscheinlichkeiten",
       "questions": [
-        {"value": 1, "question": "Was bedeutet P(X ≤ 2)?", "answer": "Die Wahrscheinlichkeit, höchstens 2 Treffer zu erzielen, also 0, 1 oder 2 Treffer."},
-        {"value": 2, "question": "Wie berechnet man P(X ≥ 1) mithilfe des Gegenereignisses?", "answer": "P(X ≥ 1) = 1 − P(X = 0)"},
-        {"value": 3, "question": "Eine Münze wird 3-mal geworfen. Berechne P(X ≥ 1) für mindestens einmal Zahl.", "answer": "P(X ≥ 1) = 1 − (1/2)³ = 7/8 = 0,875"},
-        {"value": 4, "question": "Ein Würfel wird 3-mal geworfen. Berechne P(X ≥ 2) für mindestens zweimal eine 6. Gib das Ergebnis als Bruch an.", "answer": "P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − 125/216 − 75/216 = 16/216 = 2/27"},
-        {"value": 5, "question": "Für n = 5 und p = 0,5: Berechne P(X ≤ 1).", "answer": "P(X ≤ 1) = 1/32 + 5/32 = 6/32 = 3/16 = 0,1875"}
+        {
+          "value": 1,
+          "question": "Was bedeutet P(X ≤ 2)?",
+          "answer": "Die Wahrscheinlichkeit, höchstens 2 Treffer zu erzielen, also 0, 1 oder 2 Treffer.",
+          "input": {
+            "type": "number",
+            "values": [
+              3.0
+            ],
+            "tolerance": 0.001,
+            "question": "Wie viele Trefferzahlen (0, 1, 2, …) gehören zu P(X ≤ 2)? (Zahl)"
+          }
+        },
+        {
+          "value": 2,
+          "question": "Wie berechnet man P(X ≥ 1) mithilfe des Gegenereignisses?",
+          "answer": "P(X ≥ 1) = 1 − P(X = 0)",
+          "input": {
+            "type": "number",
+            "values": [
+              0.0
+            ],
+            "tolerance": 0.001,
+            "question": "Welche Zahl k ergibt die Formel P(X ≥ 1) = 1 − P(X = k)? (Zahl)"
+          }
+        },
+        {
+          "value": 3,
+          "question": "Eine Münze wird 3-mal geworfen. Berechne P(X ≥ 1) für mindestens einmal Zahl.",
+          "answer": "P(X ≥ 1) = 1 − (1/2)³ = 7/8 = 0,875",
+          "input": {
+            "type": "number",
+            "values": [
+              0.875
+            ],
+            "tolerance": 0.0005
+          }
+        },
+        {
+          "value": 4,
+          "question": "Ein Würfel wird 3-mal geworfen. Berechne P(X ≥ 2) für mindestens zweimal eine 6. Gib das Ergebnis als Bruch an.",
+          "answer": "P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − 125/216 − 75/216 = 16/216 = 2/27",
+          "input": {
+            "type": "number",
+            "values": [
+              0.07407407407407407
+            ],
+            "tolerance": 0.0005
+          }
+        },
+        {
+          "value": 5,
+          "question": "Für n = 5 und p = 0,5: Berechne P(X ≤ 1).",
+          "answer": "P(X ≤ 1) = 1/32 + 5/32 = 6/32 = 3/16 = 0,1875",
+          "input": {
+            "type": "number",
+            "values": [
+              0.1875
+            ],
+            "tolerance": 0.0005
+          }
+        }
       ]
     },
     {
       "name": "Erwartungswert",
       "questions": [
-        {"value": 1, "question": "Wie berechnet man den Erwartungswert μ einer binomialverteilten Zufallsgröße?", "answer": "μ = n · p"},
-        {"value": 2, "question": "Ein Würfel wird 60-mal geworfen. Wie viele Sechsen erwartet man?", "answer": "μ = 60 · 1/6 = 10"},
-        {"value": 3, "question": "Eine Münze wird 50-mal geworfen. Wie viele Male Kopf erwartet man?", "answer": "μ = 50 · 0,5 = 25"},
-        {"value": 4, "question": "Bei n = 40 Versuchen ist p = 0,2. Wie groß ist der Erwartungswert?", "answer": "μ = 40 · 0,2 = 8"},
-        {"value": 5, "question": "Ein Test hat 20 Fragen mit je 4 Antwortmöglichkeiten und wird zufällig beantwortet. Wie viele richtige Antworten erwartet man?", "answer": "μ = 20 · 1/4 = 5"}
+        {
+          "value": 1,
+          "question": "Wie berechnet man den Erwartungswert μ einer binomialverteilten Zufallsgröße?",
+          "answer": "μ = n · p",
+          "input": {
+            "type": "text",
+            "accept": [
+              "n·p",
+              "n*p",
+              "np",
+              "p·n",
+              "p*n"
+            ],
+            "question": "Wie lautet die Formel für den Erwartungswert μ einer binomialverteilten Zufallsgröße? (mit n und p)"
+          }
+        },
+        {
+          "value": 2,
+          "question": "Ein Würfel wird 60-mal geworfen. Wie viele Sechsen erwartet man?",
+          "answer": "μ = 60 · 1/6 = 10",
+          "input": {
+            "type": "number",
+            "values": [
+              10.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Eine Münze wird 50-mal geworfen. Wie viele Male Kopf erwartet man?",
+          "answer": "μ = 50 · 0,5 = 25",
+          "input": {
+            "type": "number",
+            "values": [
+              25.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Bei n = 40 Versuchen ist p = 0,2. Wie groß ist der Erwartungswert?",
+          "answer": "μ = 40 · 0,2 = 8",
+          "input": {
+            "type": "number",
+            "values": [
+              8.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 5,
+          "question": "Ein Test hat 20 Fragen mit je 4 Antwortmöglichkeiten und wird zufällig beantwortet. Wie viele richtige Antworten erwartet man?",
+          "answer": "μ = 20 · 1/4 = 5",
+          "input": {
+            "type": "number",
+            "values": [
+              5.0
+            ],
+            "tolerance": 0.001
+          }
+        }
       ]
     }
   ]

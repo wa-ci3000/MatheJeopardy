@@ -8,51 +8,327 @@
     {
       "name": "Mittlere Änderungsrate",
       "questions": [
-        {"value": 1, "question": "Gegeben ist f(x) = x². Berechne die mittlere Änderungsrate im Intervall [1; 3].", "answer": "(f(3) − f(1)) / (3 − 1) = (9 − 1) / 2 = 4"},
-        {"value": 2, "question": "Gegeben ist f(x) = 2x + 5. Berechne die mittlere Änderungsrate im Intervall [0; 4].", "answer": "(f(4) − f(0)) / 4 = (13 − 5) / 4 = 2"},
-        {"value": 3, "question": "Gegeben ist f(x) = x³. Berechne die mittlere Änderungsrate im Intervall [0; 2].", "answer": "(8 − 0) / 2 = 4"},
-        {"value": 4, "question": "Was beschreibt der Differenzenquotient geometrisch?", "answer": "Die Steigung der Sekante durch die Punkte P(x₀ | f(x₀)) und Q(x₁ | f(x₁))."},
-        {"value": 5, "question": "Gegeben ist f(x) = x². Berechne den Differenzenquotienten an der Stelle x₀ = 2 mit h = 0,1.", "answer": "(f(2,1) − f(2)) / 0,1 = (4,41 − 4) / 0,1 = 4,1"}
+        {
+          "value": 1,
+          "question": "Gegeben ist f(x) = x². Berechne die mittlere Änderungsrate im Intervall [1; 3].",
+          "answer": "(f(3) − f(1)) / (3 − 1) = (9 − 1) / 2 = 4",
+          "input": {
+            "type": "number",
+            "values": [
+              4.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Gegeben ist f(x) = 2x + 5. Berechne die mittlere Änderungsrate im Intervall [0; 4].",
+          "answer": "(f(4) − f(0)) / 4 = (13 − 5) / 4 = 2",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Gegeben ist f(x) = x³. Berechne die mittlere Änderungsrate im Intervall [0; 2].",
+          "answer": "(8 − 0) / 2 = 4",
+          "input": {
+            "type": "number",
+            "values": [
+              4.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Was beschreibt der Differenzenquotient geometrisch?",
+          "answer": "Die Steigung der Sekante durch die Punkte P(x₀ | f(x₀)) und Q(x₁ | f(x₁)).",
+          "input": {
+            "type": "text",
+            "accept": [
+              "sekantensteigung",
+              "steigungdersekante",
+              "sekante"
+            ],
+            "question": "Was beschreibt der Differenzenquotient geometrisch? (ein Begriff)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Gegeben ist f(x) = x². Berechne den Differenzenquotienten an der Stelle x₀ = 2 mit h = 0,1.",
+          "answer": "(f(2,1) − f(2)) / 0,1 = (4,41 − 4) / 0,1 = 4,1",
+          "input": {
+            "type": "number",
+            "values": [
+              4.1
+            ],
+            "tolerance": 0.001
+          }
+        }
       ]
     },
     {
       "name": "Ableitung als Grenzwert",
       "questions": [
-        {"value": 1, "question": "Was bedeutet f′(x₀) geometrisch?", "answer": "f′(x₀) ist die Steigung der Tangente an den Graphen von f an der Stelle x₀."},
-        {"value": 2, "question": "Bestimme f′(3) für f(x) = x².", "answer": "f′(x) = 2x, also f′(3) = 6."},
-        {"value": 3, "question": "Welche Steigung hat die Tangente an f(x) = x² an der Stelle x = −1?", "answer": "f′(−1) = 2 · (−1) = −2"},
-        {"value": 4, "question": "Was bedeutet f′(x₀) > 0?", "answer": "Der Graph von f steigt an der Stelle x₀ an."},
-        {"value": 5, "question": "Für f(x) = x²: An welcher Stelle hat die Tangente die Steigung 0?", "answer": "x = 0, denn f′(x) = 2x = 0 ist für x = 0 erfüllt."}
+        {
+          "value": 1,
+          "question": "Was bedeutet f′(x₀) geometrisch?",
+          "answer": "f′(x₀) ist die Steigung der Tangente an den Graphen von f an der Stelle x₀.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "tangentensteigung",
+              "steigungdertangente",
+              "tangente"
+            ],
+            "question": "Was bedeutet f′(x₀) geometrisch? (ein Begriff)"
+          }
+        },
+        {
+          "value": 2,
+          "question": "Bestimme f′(3) für f(x) = x².",
+          "answer": "f′(x) = 2x, also f′(3) = 6.",
+          "input": {
+            "type": "number",
+            "values": [
+              6.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Welche Steigung hat die Tangente an f(x) = x² an der Stelle x = −1?",
+          "answer": "f′(−1) = 2 · (−1) = −2",
+          "input": {
+            "type": "number",
+            "values": [
+              -2.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Was bedeutet f′(x₀) > 0?",
+          "answer": "Der Graph von f steigt an der Stelle x₀ an.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "ja"
+            ],
+            "question": "Steigt der Graph von f an der Stelle x₀, wenn f′(x₀) > 0 gilt? (ja/nein)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Für f(x) = x²: An welcher Stelle hat die Tangente die Steigung 0?",
+          "answer": "x = 0, denn f′(x) = 2x = 0 ist für x = 0 erfüllt.",
+          "input": {
+            "type": "number",
+            "values": [
+              0.0
+            ],
+            "tolerance": 0.001,
+            "question": "An welcher Stelle hat die Tangente an f(x) = x² die Steigung 0? (Zahl)"
+          }
+        }
       ]
     },
     {
       "name": "Ableitungsregeln",
       "questions": [
-        {"value": 1, "question": "Leite f(x) = x⁴ ab.", "answer": "f′(x) = 4x³"},
-        {"value": 2, "question": "Leite f(x) = 5x³ − 2x ab.", "answer": "f′(x) = 15x² − 2"},
-        {"value": 3, "question": "Leite f(x) = x⁵ − 3x² + 7 ab.", "answer": "f′(x) = 5x⁴ − 6x"},
-        {"value": 4, "question": "Leite f(x) = 1/x ab. Tipp: 1/x = x⁻¹", "answer": "f′(x) = −x⁻² = −1/x²"},
-        {"value": 5, "question": "Leite f(x) = √x ab. Tipp: √x = x^(1/2)", "answer": "f′(x) = 1/(2√x)"}
+        {
+          "value": 1,
+          "question": "Leite f(x) = x⁴ ab.",
+          "answer": "f′(x) = 4x³",
+          "input": {
+            "type": "text",
+            "accept": [
+              "4x^3"
+            ]
+          }
+        },
+        {
+          "value": 2,
+          "question": "Leite f(x) = 5x³ − 2x ab.",
+          "answer": "f′(x) = 15x² − 2",
+          "input": {
+            "type": "text",
+            "accept": [
+              "15x^2-2"
+            ]
+          }
+        },
+        {
+          "value": 3,
+          "question": "Leite f(x) = x⁵ − 3x² + 7 ab.",
+          "answer": "f′(x) = 5x⁴ − 6x",
+          "input": {
+            "type": "text",
+            "accept": [
+              "5x^4-6x"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Leite f(x) = 1/x ab. Tipp: 1/x = x⁻¹",
+          "answer": "f′(x) = −x⁻² = −1/x²",
+          "input": {
+            "type": "text",
+            "accept": [
+              "-1/x^2",
+              "-x^-2"
+            ]
+          }
+        },
+        {
+          "value": 5,
+          "question": "Leite f(x) = √x ab. Tipp: √x = x^(1/2)",
+          "answer": "f′(x) = 1/(2√x)",
+          "input": {
+            "type": "text",
+            "accept": [
+              "1/(2√x)",
+              "1/(2sqrt(x))"
+            ]
+          }
+        }
       ]
     },
     {
       "name": "Tangenten",
       "questions": [
-        {"value": 1, "question": "Wie lautet die Gleichung der Tangente t an den Graphen von f an der Stelle x₀?", "answer": "t(x) = f′(x₀) · (x − x₀) + f(x₀)"},
-        {"value": 2, "question": "Bestimme die Tangente an f(x) = x² an der Stelle x₀ = 1.", "answer": "f(1) = 1 und f′(1) = 2, also t(x) = 2(x − 1) + 1 = 2x − 1."},
-        {"value": 3, "question": "Bestimme die Tangente an f(x) = x³ an der Stelle x₀ = 1.", "answer": "f(1) = 1 und f′(1) = 3, also t(x) = 3(x − 1) + 1 = 3x − 2."},
-        {"value": 4, "question": "Bestimme die Tangente an f(x) = x² − 4 an der Stelle x₀ = 0.", "answer": "f(0) = −4 und f′(0) = 0, also t(x) = −4. Die Tangente verläuft waagerecht."},
-        {"value": 5, "question": "Bestimme die Tangente an f(x) = x² an der Stelle x₀ = −1.", "answer": "f(−1) = 1 und f′(−1) = −2, also t(x) = −2(x + 1) + 1 = −2x − 1."}
+        {
+          "value": 1,
+          "question": "Wie lautet die Gleichung der Tangente t an den Graphen von f an der Stelle x₀?",
+          "answer": "t(x) = f′(x₀) · (x − x₀) + f(x₀)",
+          "input": {
+            "type": "text",
+            "accept": [
+              "f'(x0)(x-x0)+f(x0)",
+              "f'(x0)*(x-x0)+f(x0)"
+            ],
+            "question": "Gib die allgemeine Tangentengleichung an, z. B. in der Form f′(x₀)(x − x₀) + f(x₀)."
+          }
+        },
+        {
+          "value": 2,
+          "question": "Bestimme die Tangente an f(x) = x² an der Stelle x₀ = 1.",
+          "answer": "f(1) = 1 und f′(1) = 2, also t(x) = 2(x − 1) + 1 = 2x − 1.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "2x-1"
+            ]
+          }
+        },
+        {
+          "value": 3,
+          "question": "Bestimme die Tangente an f(x) = x³ an der Stelle x₀ = 1.",
+          "answer": "f(1) = 1 und f′(1) = 3, also t(x) = 3(x − 1) + 1 = 3x − 2.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "3x-2"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Bestimme die Tangente an f(x) = x² − 4 an der Stelle x₀ = 0.",
+          "answer": "f(0) = −4 und f′(0) = 0, also t(x) = −4. Die Tangente verläuft waagerecht.",
+          "input": {
+            "type": "number",
+            "values": [
+              -4.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 5,
+          "question": "Bestimme die Tangente an f(x) = x² an der Stelle x₀ = −1.",
+          "answer": "f(−1) = 1 und f′(−1) = −2, also t(x) = −2(x + 1) + 1 = −2x − 1.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "-2x-1"
+            ]
+          }
+        }
       ]
     },
     {
       "name": "Anwendungen & Eigenschaften",
       "questions": [
-        {"value": 1, "question": "Ein Körper bewegt sich mit s(t) = t² (t in s, s in m). Wie groß ist die Momentangeschwindigkeit bei t = 3 s?", "answer": "v(t) = s′(t) = 2t, also v(3) = 6 m/s."},
-        {"value": 2, "question": "Ein Körper bewegt sich mit s(t) = 5t². Wie groß ist die Geschwindigkeit bei t = 2 s?", "answer": "v(t) = s′(t) = 10t, also v(2) = 20 m/s."},
-        {"value": 3, "question": "Was ist die Ableitungsfunktion f′ einer Funktion f?", "answer": "f′ ordnet jeder Stelle x die Steigung des Graphen von f an dieser Stelle zu."},
-        {"value": 4, "question": "Ist f(x) = |x| an der Stelle x = 0 differenzierbar? Begründe.", "answer": "Nein. Links von 0 ist die Steigung −1, rechts davon +1. Der Graph hat dort eine Ecke."},
-        {"value": 5, "question": "Welcher Zusammenhang besteht zwischen Differenzierbarkeit und Stetigkeit?", "answer": "Jede differenzierbare Funktion ist stetig. Die Umkehrung gilt nicht, wie das Beispiel f(x) = |x| an der Stelle 0 zeigt."}
+        {
+          "value": 1,
+          "question": "Ein Körper bewegt sich mit s(t) = t² (t in s, s in m). Wie groß ist die Momentangeschwindigkeit bei t = 3 s?",
+          "answer": "v(t) = s′(t) = 2t, also v(3) = 6 m/s.",
+          "input": {
+            "type": "number",
+            "values": [
+              6.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Ein Körper bewegt sich mit s(t) = 5t². Wie groß ist die Geschwindigkeit bei t = 2 s?",
+          "answer": "v(t) = s′(t) = 10t, also v(2) = 20 m/s.",
+          "input": {
+            "type": "number",
+            "values": [
+              20.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Was ist die Ableitungsfunktion f′ einer Funktion f?",
+          "answer": "f′ ordnet jeder Stelle x die Steigung des Graphen von f an dieser Stelle zu.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "ableitungsfunktion",
+              "ableitung"
+            ],
+            "question": "Wie nennt man die Funktion f′, die jeder Stelle x die Steigung von f zuordnet? (ein Wort)"
+          }
+        },
+        {
+          "value": 4,
+          "question": "Ist f(x) = |x| an der Stelle x = 0 differenzierbar? Begründe.",
+          "answer": "Nein. Links von 0 ist die Steigung −1, rechts davon +1. Der Graph hat dort eine Ecke.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "nein"
+            ],
+            "question": "Ist f(x) = |x| an der Stelle 0 differenzierbar? (ja/nein)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Welcher Zusammenhang besteht zwischen Differenzierbarkeit und Stetigkeit?",
+          "answer": "Jede differenzierbare Funktion ist stetig. Die Umkehrung gilt nicht, wie das Beispiel f(x) = |x| an der Stelle 0 zeigt.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "ja"
+            ],
+            "question": "Ist jede differenzierbare Funktion auch stetig? (ja/nein)"
+          }
+        }
       ]
     }
   ]

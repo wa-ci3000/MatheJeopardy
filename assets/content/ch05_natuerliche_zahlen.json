@@ -8,51 +8,332 @@
     {
       "name": "Stellenwerte & Runden",
       "questions": [
-        {"value": 1, "question": "Welchen Stellenwert hat die 7 in der Zahl 4 708 293?", "answer": "Hunderttausender (7 · 100 000)"},
-        {"value": 2, "question": "Runde 47 862 auf Hunderter.", "answer": "47 900"},
-        {"value": 3, "question": "Schreibe 2 003 040 in Worten.", "answer": "zwei Millionen dreitausendvierzig"},
-        {"value": 4, "question": "Runde 3 486 512 auf Zehntausender.", "answer": "3 490 000"},
-        {"value": 5, "question": "Welche größte vierstellige Zahl kannst du aus den Ziffern 3, 7, 0 und 9 bilden, wenn jede Ziffer genau einmal vorkommt?", "answer": "9730"}
+        {
+          "value": 1,
+          "question": "Welchen Stellenwert hat die 7 in der Zahl 4 708 293?",
+          "answer": "Hunderttausender (7 · 100 000)",
+          "input": {
+            "type": "text",
+            "accept": [
+              "Hunderttausender"
+            ]
+          }
+        },
+        {
+          "value": 2,
+          "question": "Runde 47 862 auf Hunderter.",
+          "answer": "47 900",
+          "input": {
+            "type": "number",
+            "values": [
+              47900.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 3,
+          "question": "Schreibe 2 003 040 in Worten.",
+          "answer": "zwei Millionen dreitausendvierzig",
+          "input": {
+            "type": "text",
+            "accept": [
+              "zwei Millionen dreitausendvierzig"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Runde 3 486 512 auf Zehntausender.",
+          "answer": "3 490 000",
+          "input": {
+            "type": "number",
+            "values": [
+              3490000.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 5,
+          "question": "Welche größte vierstellige Zahl kannst du aus den Ziffern 3, 7, 0 und 9 bilden, wenn jede Ziffer genau einmal vorkommt?",
+          "answer": "9730",
+          "input": {
+            "type": "number",
+            "values": [
+              9730.0
+            ],
+            "tolerance": 0.5
+          }
+        }
       ]
     },
     {
       "name": "Rechnen & Rechengesetze",
       "questions": [
-        {"value": 1, "question": "Berechne 345 + 678.", "answer": "1023"},
-        {"value": 2, "question": "Berechne 12 · 15.", "answer": "180"},
-        {"value": 3, "question": "Berechne 5 + 3 · 4 − 6 : 2.", "answer": "14. Punktrechnung vor Strichrechnung: 5 + 12 − 3 = 14."},
-        {"value": 4, "question": "Berechne 25 · 37 · 4 so geschickt wie möglich.", "answer": "3700. Mit dem Kommutativgesetz: (25 · 4) · 37 = 100 · 37 = 3700."},
-        {"value": 5, "question": "Berechne (8 + 4) · 7 − 2 · (9 − 6).", "answer": "78. Es ist 12 · 7 − 2 · 3 = 84 − 6 = 78."}
+        {
+          "value": 1,
+          "question": "Berechne 345 + 678.",
+          "answer": "1023",
+          "input": {
+            "type": "number",
+            "values": [
+              1023.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 2,
+          "question": "Berechne 12 · 15.",
+          "answer": "180",
+          "input": {
+            "type": "number",
+            "values": [
+              180.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 3,
+          "question": "Berechne 5 + 3 · 4 − 6 : 2.",
+          "answer": "14. Punktrechnung vor Strichrechnung: 5 + 12 − 3 = 14.",
+          "input": {
+            "type": "number",
+            "values": [
+              14.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 4,
+          "question": "Berechne 25 · 37 · 4 so geschickt wie möglich.",
+          "answer": "3700. Mit dem Kommutativgesetz: (25 · 4) · 37 = 100 · 37 = 3700.",
+          "input": {
+            "type": "number",
+            "values": [
+              3700.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 5,
+          "question": "Berechne (8 + 4) · 7 − 2 · (9 − 6).",
+          "answer": "78. Es ist 12 · 7 − 2 · 3 = 84 − 6 = 78.",
+          "input": {
+            "type": "number",
+            "values": [
+              78.0
+            ],
+            "tolerance": 0.5
+          }
+        }
       ]
     },
     {
       "name": "Teiler & Vielfache",
       "questions": [
-        {"value": 1, "question": "Nenne alle Teiler von 12.", "answer": "1, 2, 3, 4, 6 und 12"},
-        {"value": 2, "question": "Ist 91 eine Primzahl? Begründe.", "answer": "Nein. 91 = 7 · 13, also hat 91 die Teiler 7 und 13."},
-        {"value": 3, "question": "Nenne die ersten fünf Vielfachen von 7.", "answer": "7, 14, 21, 28, 35"},
-        {"value": 4, "question": "Bestimme den größten gemeinsamen Teiler von 18 und 24.", "answer": "ggT(18, 24) = 6"},
-        {"value": 5, "question": "Bestimme das kleinste gemeinsame Vielfache von 4 und 6.", "answer": "kgV(4, 6) = 12"}
+        {
+          "value": 1,
+          "question": "Nenne alle Teiler von 12.",
+          "answer": "1, 2, 3, 4, 6 und 12",
+          "input": {
+            "type": "set",
+            "values": [
+              1.0,
+              2.0,
+              3.0,
+              4.0,
+              6.0,
+              12.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 2,
+          "question": "Ist 91 eine Primzahl? Begründe.",
+          "answer": "Nein. 91 = 7 · 13, also hat 91 die Teiler 7 und 13.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "nein"
+            ],
+            "question": "Ist 91 eine Primzahl? (ja/nein)"
+          }
+        },
+        {
+          "value": 3,
+          "question": "Nenne die ersten fünf Vielfachen von 7.",
+          "answer": "7, 14, 21, 28, 35",
+          "input": {
+            "type": "set",
+            "values": [
+              7.0,
+              14.0,
+              21.0,
+              28.0,
+              35.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 4,
+          "question": "Bestimme den größten gemeinsamen Teiler von 18 und 24.",
+          "answer": "ggT(18, 24) = 6",
+          "input": {
+            "type": "number",
+            "values": [
+              6.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 5,
+          "question": "Bestimme das kleinste gemeinsame Vielfache von 4 und 6.",
+          "answer": "kgV(4, 6) = 12",
+          "input": {
+            "type": "number",
+            "values": [
+              12.0
+            ],
+            "tolerance": 0.5
+          }
+        }
       ]
     },
     {
       "name": "Winkel & Figuren",
       "questions": [
-        {"value": 1, "question": "Wie groß ist ein rechter Winkel?", "answer": "90°"},
-        {"value": 2, "question": "Wie groß ist die Summe der Innenwinkel in jedem Dreieck?", "answer": "180°"},
-        {"value": 3, "question": "Wie heißt ein Viereck mit vier gleich langen Seiten und vier rechten Winkeln?", "answer": "Quadrat"},
-        {"value": 4, "question": "Ein Winkel misst 35°. Wie groß ist sein Nebenwinkel?", "answer": "145°, denn 180° − 35° = 145°."},
-        {"value": 5, "question": "Wie groß ist jeder Innenwinkel eines regelmäßigen Sechsecks?", "answer": "120°, denn (6 − 2) · 180° : 6 = 120°."}
+        {
+          "value": 1,
+          "question": "Wie groß ist ein rechter Winkel?",
+          "answer": "90°",
+          "input": {
+            "type": "number",
+            "values": [
+              90.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 2,
+          "question": "Wie groß ist die Summe der Innenwinkel in jedem Dreieck?",
+          "answer": "180°",
+          "input": {
+            "type": "number",
+            "values": [
+              180.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 3,
+          "question": "Wie heißt ein Viereck mit vier gleich langen Seiten und vier rechten Winkeln?",
+          "answer": "Quadrat",
+          "input": {
+            "type": "text",
+            "accept": [
+              "Quadrat"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Ein Winkel misst 35°. Wie groß ist sein Nebenwinkel?",
+          "answer": "145°, denn 180° − 35° = 145°.",
+          "input": {
+            "type": "number",
+            "values": [
+              145.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 5,
+          "question": "Wie groß ist jeder Innenwinkel eines regelmäßigen Sechsecks?",
+          "answer": "120°, denn (6 − 2) · 180° : 6 = 120°.",
+          "input": {
+            "type": "number",
+            "values": [
+              120.0
+            ],
+            "tolerance": 0.5
+          }
+        }
       ]
     },
     {
       "name": "Größen & Flächen",
       "questions": [
-        {"value": 1, "question": "Wie viele Meter sind 3,5 km?", "answer": "3500 m"},
-        {"value": 2, "question": "Wie viele Minuten sind 2 Stunden und 15 Minuten?", "answer": "135 Minuten"},
-        {"value": 3, "question": "Wie groß ist der Flächeninhalt eines Rechtecks mit a = 7 cm und b = 4 cm?", "answer": "28 cm²"},
-        {"value": 4, "question": "Wie groß ist der Umfang eines Quadrats mit der Seitenlänge 6 m?", "answer": "24 m"},
-        {"value": 5, "question": "Ein Rechteck hat den Flächeninhalt 60 cm² und eine Länge von 12 cm. Wie breit ist es?", "answer": "5 cm, denn 60 : 12 = 5."}
+        {
+          "value": 1,
+          "question": "Wie viele Meter sind 3,5 km?",
+          "answer": "3500 m",
+          "input": {
+            "type": "number",
+            "values": [
+              3500.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 2,
+          "question": "Wie viele Minuten sind 2 Stunden und 15 Minuten?",
+          "answer": "135 Minuten",
+          "input": {
+            "type": "number",
+            "values": [
+              135.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 3,
+          "question": "Wie groß ist der Flächeninhalt eines Rechtecks mit a = 7 cm und b = 4 cm?",
+          "answer": "28 cm²",
+          "input": {
+            "type": "number",
+            "values": [
+              28.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 4,
+          "question": "Wie groß ist der Umfang eines Quadrats mit der Seitenlänge 6 m?",
+          "answer": "24 m",
+          "input": {
+            "type": "number",
+            "values": [
+              24.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 5,
+          "question": "Ein Rechteck hat den Flächeninhalt 60 cm² und eine Länge von 12 cm. Wie breit ist es?",
+          "answer": "5 cm, denn 60 : 12 = 5.",
+          "input": {
+            "type": "number",
+            "values": [
+              5.0
+            ],
+            "tolerance": 0.5
+          }
+        }
       ]
     }
   ]

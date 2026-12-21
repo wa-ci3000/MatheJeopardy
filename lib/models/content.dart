@@ -1,5 +1,54 @@
 import 'package:flutter/foundation.dart';
 
+enum InputKind { number, set, text }
+
+/// Wie eine Antwort im Eingabe-Modus geprüft wird.
+@immutable
+class InputSpec {
+  const InputSpec({
+    required this.kind,
+    this.values = const [],
+    this.accept = const [],
+    this.tolerance = 0.001,
+    this.question,
+  });
+
+  final InputKind kind;
+
+  /// "number": erster Eintrag ist die Lösung. "set": alle Einträge, Reihenfolge egal.
+  final List<double> values;
+
+  /// "text": akzeptierte Antworten, werden normalisiert verglichen.
+  final List<String> accept;
+
+  /// Zulässige Abweichung (absolut) bei Zahlen.
+  final double tolerance;
+
+  /// Eigene Formulierung für den Eingabe-Modus, falls die Live-Frage nicht eingebbar ist.
+  final String? question;
+
+  factory InputSpec.fromJson(Map<String, dynamic> json) {
+    final type = json['type'] as String;
+    final kind = switch (type) {
+      'number' => InputKind.number,
+      'set' => InputKind.set,
+      'text' => InputKind.text,
+      _ => throw FormatException('Unbekannter Eingabetyp: $type'),
+    };
+    return InputSpec(
+      kind: kind,
+      values: (json['values'] as List<dynamic>? ?? const [])
+          .map((e) => (e as num).toDouble())
+          .toList(growable: false),
+      accept: (json['accept'] as List<dynamic>? ?? const [])
+          .cast<String>()
+          .toList(growable: false),
+      tolerance: (json['tolerance'] as num?)?.toDouble() ?? 0.001,
+      question: json['question'] as String?,
+    );
+  }
+}
+
 @immutable
 class Question {
   const Question({
@@ -9,6 +58,7 @@ class Question {
     this.questionImage,
     this.answerImage,
     this.note,
+    this.input,
   });
 
   /// Stufe 1–5. Punkte = Stufe × 100.
@@ -19,6 +69,9 @@ class Question {
   final String? answerImage;
   final String? note;
 
+  /// Prüfregel für den Eingabe-Modus. Fehlt sie, ist die Frage nur im Live-Modus spielbar.
+  final InputSpec? input;
+
   factory Question.fromJson(Map<String, dynamic> json) => Question(
         value: json['value'] as int,
         question: json['question'] as String,
@@ -26,6 +79,9 @@ class Question {
         questionImage: json['questionImage'] as String?,
         answerImage: json['answerImage'] as String?,
         note: json['note'] as String?,
+        input: json['input'] == null
+            ? null
+            : InputSpec.fromJson(json['input'] as Map<String, dynamic>),
       );
 }
 

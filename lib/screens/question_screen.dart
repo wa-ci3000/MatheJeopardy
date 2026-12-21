@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../game/answer_checker.dart';
 import '../models/content.dart';
 import '../state/game_state.dart';
 import '../theme/app_theme.dart';
@@ -22,22 +23,45 @@ class QuestionScreen extends StatefulWidget {
 }
 
 class _QuestionScreenState extends State<QuestionScreen> {
+  // Live-Modus: Lösung aufdecken, Spielemaster bewertet.
   bool _revealed = false;
 
+  // Eingabe-Modus: Antwort eintippen, automatisch prüfen.
+  final TextEditingController _controller = TextEditingController();
+  bool _checked = false;
+  bool _correct = false;
+
+  bool get _isInput => GameState.instance.mode == GameMode.input;
   Category get _category => widget.chapter.categories[widget.categoryIndex];
   int get _points => widget.question.value * 100;
   String get _key =>
       '${widget.chapter.id}/${widget.categoryIndex}/${widget.question.value}';
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   void _finish(bool? correct) {
     GameState.instance.finishQuestion(_key, _points, correct);
     Navigator.of(context).pop();
   }
 
+  void _check() {
+    final spec = widget.question.input;
+    if (spec == null || _checked) return;
+    setState(() {
+      _correct = AnswerChecker.check(spec, _controller.text);
+      _checked = true;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final q = widget.question;
     final color = AppColors.categoryColor(widget.categoryIndex);
+    final questionText = _isInput ? (q.input?.question ?? q.question) : q.question;
 
     return GameBackground(
       child: Scaffold(
@@ -62,20 +86,22 @@ class _QuestionScreenState extends State<QuestionScreen> {
                       _QuestionCard(
                         color: color,
                         points: _points,
-                        text: q.question,
+                        text: questionText,
                         imagePath: q.questionImage,
                       ),
                       const SizedBox(height: 16),
                       AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),
-                        child: _revealed
-                            ? _AnswerCard(
-                                key: const ValueKey('answer'),
-                                answer: q.answer,
-                                imagePath: q.answerImage,
-                                note: q.note,
-                              )
-                            : const SizedBox(key: ValueKey('hidden')),
+                        child: _isInput
+                            ? _inputSection(q)
+                            : _revealed
+                                ? _AnswerCard(
+                                    key: const ValueKey('answer'),
+                                    answer: q.answer,
+                                    imagePath: q.answerImage,
+                                    note: q.note,
+                                  )
+                                : const SizedBox(key: ValueKey('hidden')),
                       ),
                     ],
                   ),
@@ -83,24 +109,139 @@ class _QuestionScreenState extends State<QuestionScreen> {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                child: _revealed
-                    ? _JudgeBar(points: _points, onJudge: _finish)
-                    : SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: ElevatedButton.icon(
-                          onPressed: () => setState(() => _revealed = true),
-                          icon: const Icon(Icons.visibility),
-                          label: const Text(
-                            'Lösung anzeigen',
-                            style: TextStyle(fontSize: 18),
-                          ),
-                        ),
-                      ),
+                child: _bottomBar(q),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _inputSection(Question q) {
+    if (q.input == null) {
+      return const Padding(
+        key: ValueKey('no-input'),
+        padding: EdgeInsets.all(12),
+        child: Text(
+          'Diese Frage gibt es nur im Live-Modus.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.white70, fontSize: 16),
+        ),
+      );
+    }
+
+    if (!_checked) {
+      return Column(
+        key: const ValueKey('input'),
+        children: [
+          TextField(
+            controller: _controller,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _check(),
+            style: const TextStyle(
+              fontSize: 20,
+              color: AppColors.ink,
+              fontWeight: FontWeight.w700,
+            ),
+            decoration: InputDecoration(
+              hintText: 'Deine Antwort',
+              helperText:
+                  'Mehrere Lösungen mit ; trennen · Brüche wie 3/4 · π als π',
+              helperStyle: const TextStyle(color: Colors.white70),
+              filled: true,
+              fillColor: AppColors.card,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    final teamName = GameState.instance.activeTeam?.name ?? 'Team';
+    return Column(
+      key: const ValueKey('result'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: _correct ? AppColors.success : AppColors.danger,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Text(
+            _correct
+                ? '✅ Richtig! $teamName erhält $_points Punkte.'
+                : '❌ Leider falsch. Es gibt 0 Punkte.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Deine Eingabe: ${_controller.text}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Colors.white70),
+        ),
+        _AnswerCard(answer: q.answer, imagePath: q.answerImage, note: q.note),
+      ],
+    );
+  }
+
+  Widget _bottomBar(Question q) {
+    if (_isInput) {
+      if (!_checked) {
+        return Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => _finish(null),
+                child: const Text('Überspringen', style: TextStyle(color: Colors.white)),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 2,
+              child: SizedBox(
+                height: 56,
+                child: ElevatedButton.icon(
+                  onPressed: q.input == null ? null : _check,
+                  icon: const Icon(Icons.check),
+                  label: const Text('Prüfen', style: TextStyle(fontSize: 18)),
+                ),
+              ),
+            ),
+          ],
+        );
+      }
+      return SizedBox(
+        width: double.infinity,
+        height: 56,
+        child: ElevatedButton.icon(
+          onPressed: () => _finish(_correct ? true : null),
+          icon: const Icon(Icons.arrow_forward),
+          label: const Text('Weiter', style: TextStyle(fontSize: 18)),
+        ),
+      );
+    }
+
+    if (_revealed) {
+      return _JudgeBar(points: _points, onJudge: _finish);
+    }
+    return SizedBox(
+      width: double.infinity,
+      height: 56,
+      child: ElevatedButton.icon(
+        onPressed: () => setState(() => _revealed = true),
+        icon: const Icon(Icons.visibility),
+        label: const Text('Lösung anzeigen', style: TextStyle(fontSize: 18)),
       ),
     );
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_screen.dart';
+import 'screens/mode_select_screen.dart';
 import 'theme/app_theme.dart';
 
 class MatheJeopardyApp extends StatelessWidget {
@@ -12,7 +12,7 @@ class MatheJeopardyApp extends StatelessWidget {
       title: 'MatheJeopardy',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
-      home: const HomeScreen(),
+      home: const ModeSelectScreen(),
     );
   }
 }

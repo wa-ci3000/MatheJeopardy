@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/unlock_sheet.dart';
 import 'board_screen.dart';
 import 'legal_screen.dart';
+import 'mode_select_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -35,6 +36,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onMenu(BuildContext context, String value) {
+    if (value == 'mode') {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const ModeSelectScreen(fromHome: true)),
+      );
+      return;
+    }
     if (value == 'ads') {
       ConsentService.instance.showPrivacyOptions();
       return;
@@ -67,6 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 PopupMenuItem(value: 'privacy', child: Text('Datenschutz')),
                 PopupMenuItem(value: 'imprint', child: Text('Impressum')),
                 PopupMenuItem(value: 'ads', child: Text('Werbe-Einstellungen')),
+                PopupMenuItem(value: 'mode', child: Text('Spielmodus wechseln')),
               ],
             ),
           ],

@@ -8,51 +8,321 @@
     {
       "name": "Potenzen",
       "questions": [
-        {"value": 1, "question": "Berechne 2⁵.", "answer": "32"},
-        {"value": 2, "question": "Vereinfache 3⁴ · 3².", "answer": "3⁶ = 729"},
-        {"value": 3, "question": "Vereinfache x⁵ : x².", "answer": "x³"},
-        {"value": 4, "question": "Berechne 10⁻³.", "answer": "0,001 = 1/1000"},
-        {"value": 5, "question": "Vereinfache (2a³)².", "answer": "4a⁶, denn 2² · (a³)² = 4a⁶."}
+        {
+          "value": 1,
+          "question": "Berechne 2⁵.",
+          "answer": "32",
+          "input": {
+            "type": "number",
+            "values": [
+              32.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 2,
+          "question": "Vereinfache 3⁴ · 3².",
+          "answer": "3⁶ = 729",
+          "input": {
+            "type": "number",
+            "values": [
+              729.0
+            ],
+            "tolerance": 0.5
+          }
+        },
+        {
+          "value": 3,
+          "question": "Vereinfache x⁵ : x².",
+          "answer": "x³",
+          "input": {
+            "type": "text",
+            "accept": [
+              "x^3"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Berechne 10⁻³.",
+          "answer": "0,001 = 1/1000",
+          "input": {
+            "type": "number",
+            "values": [
+              0.001
+            ],
+            "tolerance": 0.0001
+          }
+        },
+        {
+          "value": 5,
+          "question": "Vereinfache (2a³)².",
+          "answer": "4a⁶, denn 2² · (a³)² = 4a⁶.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "4a^6"
+            ]
+          }
+        }
       ]
     },
     {
       "name": "Wurzeln",
       "questions": [
-        {"value": 1, "question": "Berechne √144.", "answer": "12"},
-        {"value": 2, "question": "Vereinfache √50.", "answer": "5√2, denn √50 = √(25 · 2) = 5√2."},
-        {"value": 3, "question": "Berechne √3 · √12.", "answer": "6, denn √36 = 6."},
-        {"value": 4, "question": "Ist √2 eine rationale Zahl? Begründe kurz.", "answer": "Nein. √2 ist irrational. Angenommen, √2 = p/q mit teilerfremden ganzen Zahlen, dann folgt p² = 2q², also ist p gerade und damit auch q. Das ist ein Widerspruch."},
-        {"value": 5, "question": "Berechne √0,09.", "answer": "0,3"}
+        {
+          "value": 1,
+          "question": "Berechne √144.",
+          "answer": "12",
+          "input": {
+            "type": "number",
+            "values": [
+              12.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 2,
+          "question": "Vereinfache √50.",
+          "answer": "5√2, denn √50 = √(25 · 2) = 5√2.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "5√2",
+              "5*√2"
+            ]
+          }
+        },
+        {
+          "value": 3,
+          "question": "Berechne √3 · √12.",
+          "answer": "6, denn √36 = 6.",
+          "input": {
+            "type": "number",
+            "values": [
+              6.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 4,
+          "question": "Ist √2 eine rationale Zahl? Begründe kurz.",
+          "answer": "Nein. √2 ist irrational. Angenommen, √2 = p/q mit teilerfremden ganzen Zahlen, dann folgt p² = 2q², also ist p gerade und damit auch q. Das ist ein Widerspruch.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "nein"
+            ],
+            "question": "Ist √2 eine rationale Zahl? (ja/nein)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Berechne √0,09.",
+          "answer": "0,3",
+          "input": {
+            "type": "number",
+            "values": [
+              0.3
+            ],
+            "tolerance": 0.001
+          }
+        }
       ]
     },
     {
       "name": "Satz des Pythagoras",
       "questions": [
-        {"value": 1, "question": "Ein rechtwinkliges Dreieck hat die Katheten 3 cm und 4 cm. Wie lang ist die Hypotenuse?", "answer": "5 cm"},
-        {"value": 2, "question": "Die Katheten eines rechtwinkligen Dreiecks sind 5 cm und 12 cm lang. Wie lang ist die Hypotenuse?", "answer": "13 cm"},
-        {"value": 3, "question": "Die Hypotenuse ist 10 cm lang, eine Kathete 6 cm. Wie lang ist die andere Kathete?", "answer": "8 cm, denn 10² − 6² = 64 und √64 = 8."},
-        {"value": 4, "question": "Eine 5 m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht 3 m von der Wand entfernt. In welcher Höhe berührt sie die Wand?", "answer": "4 m"},
-        {"value": 5, "question": "Wie lang ist die Diagonale eines Rechtecks mit den Seiten 8 cm und 6 cm?", "answer": "10 cm"}
+        {
+          "value": 1,
+          "question": "Ein rechtwinkliges Dreieck hat die Katheten 3 cm und 4 cm. Wie lang ist die Hypotenuse?",
+          "answer": "5 cm",
+          "input": {
+            "type": "number",
+            "values": [
+              5.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 2,
+          "question": "Die Katheten eines rechtwinkligen Dreiecks sind 5 cm und 12 cm lang. Wie lang ist die Hypotenuse?",
+          "answer": "13 cm",
+          "input": {
+            "type": "number",
+            "values": [
+              13.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 3,
+          "question": "Die Hypotenuse ist 10 cm lang, eine Kathete 6 cm. Wie lang ist die andere Kathete?",
+          "answer": "8 cm, denn 10² − 6² = 64 und √64 = 8.",
+          "input": {
+            "type": "number",
+            "values": [
+              8.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 4,
+          "question": "Eine 5 m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht 3 m von der Wand entfernt. In welcher Höhe berührt sie die Wand?",
+          "answer": "4 m",
+          "input": {
+            "type": "number",
+            "values": [
+              4.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 5,
+          "question": "Wie lang ist die Diagonale eines Rechtecks mit den Seiten 8 cm und 6 cm?",
+          "answer": "10 cm",
+          "input": {
+            "type": "number",
+            "values": [
+              10.0
+            ],
+            "tolerance": 0.01
+          }
+        }
       ]
     },
     {
       "name": "Lineare Funktionen",
       "questions": [
-        {"value": 1, "question": "Welche Steigung hat f(x) = 3x − 2?", "answer": "3"},
-        {"value": 2, "question": "Eine Gerade geht durch die Punkte (0|1) und (2|5). Wie lautet die Gleichung?", "answer": "y = 2x + 1, denn die Steigung ist (5 − 1) : (2 − 0) = 2."},
-        {"value": 3, "question": "Wo schneidet die Gerade y = −2x + 6 die x-Achse?", "answer": "Im Punkt (3|0)"},
-        {"value": 4, "question": "Wie lautet die Gerade, die parallel zu y = 2x − 1 durch den Punkt (0|4) verläuft?", "answer": "y = 2x + 4"},
-        {"value": 5, "question": "Eine Gerade geht durch die Punkte (1|3) und (4|9). Wie lautet die Gleichung?", "answer": "y = 2x + 1, denn die Steigung ist 6 : 3 = 2 und 3 = 2 · 1 + b ergibt b = 1."}
+        {
+          "value": 1,
+          "question": "Welche Steigung hat f(x) = 3x − 2?",
+          "answer": "3",
+          "input": {
+            "type": "number",
+            "values": [
+              3.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Eine Gerade geht durch die Punkte (0|1) und (2|5). Wie lautet die Gleichung?",
+          "answer": "y = 2x + 1, denn die Steigung ist (5 − 1) : (2 − 0) = 2.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "2x+1"
+            ]
+          }
+        },
+        {
+          "value": 3,
+          "question": "Wo schneidet die Gerade y = −2x + 6 die x-Achse?",
+          "answer": "Im Punkt (3|0)",
+          "input": {
+            "type": "text",
+            "accept": [
+              "(3|0)",
+              "3|0"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Wie lautet die Gerade, die parallel zu y = 2x − 1 durch den Punkt (0|4) verläuft?",
+          "answer": "y = 2x + 4",
+          "input": {
+            "type": "text",
+            "accept": [
+              "2x+4"
+            ]
+          }
+        },
+        {
+          "value": 5,
+          "question": "Eine Gerade geht durch die Punkte (1|3) und (4|9). Wie lautet die Gleichung?",
+          "answer": "y = 2x + 1, denn die Steigung ist 6 : 3 = 2 und 3 = 2 · 1 + b ergibt b = 1.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "2x+1"
+            ]
+          }
+        }
       ]
     },
     {
       "name": "Statistik",
       "questions": [
-        {"value": 1, "question": "Wie groß ist der Mittelwert von 4, 6, 8 und 10?", "answer": "7"},
-        {"value": 2, "question": "Wie groß ist der Median von 3, 9, 1, 7 und 5?", "answer": "5, denn sortiert 1, 3, 5, 7, 9."},
-        {"value": 3, "question": "Wie groß ist der Median von 2, 4, 6 und 8?", "answer": "5, denn (4 + 6) : 2 = 5."},
-        {"value": 4, "question": "Wie groß ist die Spannweite der Werte 12, 7, 20 und 15?", "answer": "13, denn 20 − 7 = 13."},
-        {"value": 5, "question": "Der Mittelwert von fünf Zahlen ist 12. Vier davon sind 10, 11, 14 und 13. Wie groß ist die fünfte Zahl?", "answer": "12, denn die Summe ist 5 · 12 = 60 und 60 − 48 = 12."}
+        {
+          "value": 1,
+          "question": "Wie groß ist der Mittelwert von 4, 6, 8 und 10?",
+          "answer": "7",
+          "input": {
+            "type": "number",
+            "values": [
+              7.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 2,
+          "question": "Wie groß ist der Median von 3, 9, 1, 7 und 5?",
+          "answer": "5, denn sortiert 1, 3, 5, 7, 9.",
+          "input": {
+            "type": "number",
+            "values": [
+              5.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 3,
+          "question": "Wie groß ist der Median von 2, 4, 6 und 8?",
+          "answer": "5, denn (4 + 6) : 2 = 5.",
+          "input": {
+            "type": "number",
+            "values": [
+              5.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 4,
+          "question": "Wie groß ist die Spannweite der Werte 12, 7, 20 und 15?",
+          "answer": "13, denn 20 − 7 = 13.",
+          "input": {
+            "type": "number",
+            "values": [
+              13.0
+            ],
+            "tolerance": 0.01
+          }
+        },
+        {
+          "value": 5,
+          "question": "Der Mittelwert von fünf Zahlen ist 12. Vier davon sind 10, 11, 14 und 13. Wie groß ist die fünfte Zahl?",
+          "answer": "12, denn die Summe ist 5 · 12 = 60 und 60 − 48 = 12.",
+          "input": {
+            "type": "number",
+            "values": [
+              12.0
+            ],
+            "tolerance": 0.01
+          }
+        }
       ]
     }
   ]

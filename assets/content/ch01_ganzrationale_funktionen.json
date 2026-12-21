@@ -8,71 +8,499 @@
     {
       "name": "Funktionen allgemein",
       "questions": [
-        {"value": 1, "question": "Wahr oder falsch: Die Funktion f mit f(x) = 2x − 3 schneidet die y-Achse im Punkt P(0|3).", "answer": "Falsch. Der Schnittpunkt liegt bei P(0|−3), denn f(0) = −3."},
-        {"value": 2, "question": "Gib die Definitionsmenge der Funktion f mit f(x) = 1/x² an.", "answer": "D_f = ℝ \\ {0}"},
-        {"value": 3, "question": "Gib die Wertemenge der Funktion f mit f(x) = √x an.", "answer": "W_f = ℝ₀⁺ bzw. W_f = [0; +∞)"},
-        {"value": 4, "question": "Gegeben ist f mit f(x) = 1/x². Für welche x ist f(x) < 0,01?", "answer": "|x| > 10, also x < −10 oder x > 10.", "note": "Korrigiert: In der Vorlage fehlte die Lösung x < −10."},
-        {"value": 5, "question": "Gegeben ist f mit f(x) = 1/x². Für welche x ist f(x) > 10⁶?", "answer": "−1/1000 < x < 0 oder 0 < x < 1/1000, also 0 < |x| < 0,001.", "note": "Korrigiert: In der Vorlage fehlten die negativen x."}
+        {
+          "value": 1,
+          "question": "Wahr oder falsch: Die Funktion f mit f(x) = 2x − 3 schneidet die y-Achse im Punkt P(0|3).",
+          "answer": "Falsch. Der Schnittpunkt liegt bei P(0|−3), denn f(0) = −3.",
+          "input": {
+            "type": "number",
+            "values": [
+              -3.0
+            ],
+            "tolerance": 0.001,
+            "question": "Die Funktion f mit f(x) = 2x − 3 schneidet die y-Achse im Punkt P(0|y). Wie groß ist y?"
+          }
+        },
+        {
+          "value": 2,
+          "question": "Gib die Definitionsmenge der Funktion f mit f(x) = 1/x² an.",
+          "answer": "D_f = ℝ \\ {0}",
+          "input": {
+            "type": "text",
+            "accept": [
+              "R\\{0}",
+              "ℝ\\{0}"
+            ]
+          }
+        },
+        {
+          "value": 3,
+          "question": "Gib die Wertemenge der Funktion f mit f(x) = √x an.",
+          "answer": "W_f = ℝ₀⁺ bzw. W_f = [0; +∞)",
+          "input": {
+            "type": "text",
+            "accept": [
+              "[0;∞)",
+              "[0,∞)",
+              "[0;+∞)",
+              "ℝ₀⁺",
+              "ℝ0+",
+              "R0+"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Gegeben ist f mit f(x) = 1/x². Für welche x ist f(x) < 0,01?",
+          "answer": "|x| > 10, also x < −10 oder x > 10.",
+          "note": "Korrigiert: In der Vorlage fehlte die Lösung x < −10.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "x<-10oderx>10",
+              "x>10oderx<-10",
+              "|x|>10"
+            ]
+          }
+        },
+        {
+          "value": 5,
+          "question": "Gegeben ist f mit f(x) = 1/x². Für welche x ist f(x) > 10⁶?",
+          "answer": "−1/1000 < x < 0 oder 0 < x < 1/1000, also 0 < |x| < 0,001.",
+          "note": "Korrigiert: In der Vorlage fehlten die negativen x.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "-0.001<x<0oder0<x<0.001",
+              "0<|x|<0.001",
+              "0<x<0.001oder-0.001<x<0"
+            ]
+          }
+        }
       ]
     },
     {
       "name": "Verschieben und Strecken",
       "questions": [
-        {"value": 1, "question": "Gib eine Funktionsgleichung zum Graphen an:", "answer": "f(x) = x² + 3", "questionImage": "assets/images/ch01/s12_frage.png"},
-        {"value": 2, "question": "Gib eine Funktionsgleichung der Funktion g an, die den Graphen der Funktion f mit f(x) = x³ um eine Einheit in positive x-Richtung und um zwei Einheiten in negative y-Richtung verschiebt.", "answer": "g(x) = (x − 1)³ − 2"},
-        {"value": 3, "question": "Gib die Funktionsgleichung zum Graphen an:", "answer": "f(x) = 1/(x − 2)² + 1", "questionImage": "assets/images/ch01/s14_frage.png"},
-        {"value": 4, "question": "Wie erhält man den Graphen von g aus dem Graphen von f?  f(x) = x³ + x,  g(x) = 2 · (x³ + x) − 1", "answer": "Zuerst um den Faktor 2 in y-Richtung strecken, dann um eine Einheit in negative y-Richtung verschieben."},
-        {"value": 5, "question": "Wie erhält man den Graphen von g aus dem Graphen von f?  f(x) = 0,5 · (x − 1)⁴,  g(x) = x⁴", "answer": "Zuerst um den Faktor 2 strecken, danach um eine Einheit in negative x-Richtung verschieben."}
+        {
+          "value": 1,
+          "question": "Gib eine Funktionsgleichung zum Graphen an:",
+          "answer": "f(x) = x² + 3",
+          "questionImage": "assets/images/ch01/s12_frage.png",
+          "input": {
+            "type": "text",
+            "accept": [
+              "x^2+3"
+            ]
+          }
+        },
+        {
+          "value": 2,
+          "question": "Gib eine Funktionsgleichung der Funktion g an, die den Graphen der Funktion f mit f(x) = x³ um eine Einheit in positive x-Richtung und um zwei Einheiten in negative y-Richtung verschiebt.",
+          "answer": "g(x) = (x − 1)³ − 2",
+          "input": {
+            "type": "text",
+            "accept": [
+              "(x-1)^3-2"
+            ]
+          }
+        },
+        {
+          "value": 3,
+          "question": "Gib die Funktionsgleichung zum Graphen an:",
+          "answer": "f(x) = 1/(x − 2)² + 1",
+          "questionImage": "assets/images/ch01/s14_frage.png",
+          "input": {
+            "type": "text",
+            "accept": [
+              "1/(x-2)^2+1"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Wie erhält man den Graphen von g aus dem Graphen von f?  f(x) = x³ + x,  g(x) = 2 · (x³ + x) − 1",
+          "answer": "Zuerst um den Faktor 2 in y-Richtung strecken, dann um eine Einheit in negative y-Richtung verschieben.",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001,
+            "question": "Um welchen Faktor wird der Graph von f(x) = x³ + x in y-Richtung gestreckt, um g(x) = 2 · (x³ + x) − 1 zu erhalten? (Zahl)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Wie erhält man den Graphen von g aus dem Graphen von f?  f(x) = 0,5 · (x − 1)⁴,  g(x) = x⁴",
+          "answer": "Zuerst um den Faktor 2 strecken, danach um eine Einheit in negative x-Richtung verschieben.",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001,
+            "question": "Mit welchem Streckfaktor wird f(x) = 0,5 · (x − 1)⁴ zuerst gestreckt, um g(x) = x⁴ zu erhalten? (Zahl)"
+          }
+        }
       ]
     },
     {
       "name": "Zusammen-gesetzte Funktionen",
       "questions": [
-        {"value": 1, "question": "f mit f(x) = x⁴ + 3x³ − x² + 1 ist die Differenz der Funktionen g und h mit g(x) = x⁴ + 4x³ − x² und h(x) = …? Gib h an.", "answer": "h(x) = x³ − 1"},
-        {"value": 2, "question": "Gegeben sind f(x) = x² und g(x) = 2x. Welche Funktion zeigt den Graphen B: f + g, f − g oder g − f?", "answer": "B zeigt den Graphen von h(x) = −x² + 2x. Somit ist h = g − f.", "questionImage": "assets/images/ch01/s08_frage.png"},
-        {"value": 3, "question": "Die Funktion f mit f(x) = (x − 3)² setzt sich aus der Summe der Funktionen g mit g(x) = −6x + 9 und h zusammen. Bestimme h(x).", "answer": "f(x) = x² − 6x + 9, also ist h(x) = x²."},
-        {"value": 4, "question": "Skizziere den Graphen von f + g mit f(x) = |x| und g(x) = |x − 1|.", "answer": "Für x ≤ 0 gilt f + g = 1 − 2x (fallende Gerade), für 0 ≤ x ≤ 1 gilt f + g = 1 (waagerechte Strecke bei y = 1), für x ≥ 1 gilt f + g = 2x − 1 (steigende Gerade).", "answerImage": "assets/images/ch01/s10_loesung.png"},
-        {"value": 5, "question": "Skizziere den Graphen von f + g mit f(x) = −x und g(x) = √x.", "answer": "Definitionsmenge: x ≥ 0. Der Graph startet bei (0|0), steigt bis zum Hochpunkt bei (1/4 | 1/4) und schneidet bei x = 1 die x-Achse. Danach fällt er weiter ins Negative.", "answerImage": "assets/images/ch01/s11_loesung.png"}
+        {
+          "value": 1,
+          "question": "f mit f(x) = x⁴ + 3x³ − x² + 1 ist die Differenz der Funktionen g und h mit g(x) = x⁴ + 4x³ − x² und h(x) = …? Gib h an.",
+          "answer": "h(x) = x³ − 1",
+          "input": {
+            "type": "text",
+            "accept": [
+              "x^3-1"
+            ]
+          }
+        },
+        {
+          "value": 2,
+          "question": "Gegeben sind f(x) = x² und g(x) = 2x. Welche Funktion zeigt den Graphen B: f + g, f − g oder g − f?",
+          "answer": "B zeigt den Graphen von h(x) = −x² + 2x. Somit ist h = g − f.",
+          "questionImage": "assets/images/ch01/s08_frage.png",
+          "input": {
+            "type": "text",
+            "accept": [
+              "g-f"
+            ],
+            "question": "Der Graph B gehört zu einer Funktion h. Welche Verknüpfung ist h? (f+g, f−g oder g−f)"
+          }
+        },
+        {
+          "value": 3,
+          "question": "Die Funktion f mit f(x) = (x − 3)² setzt sich aus der Summe der Funktionen g mit g(x) = −6x + 9 und h zusammen. Bestimme h(x).",
+          "answer": "f(x) = x² − 6x + 9, also ist h(x) = x².",
+          "input": {
+            "type": "text",
+            "accept": [
+              "x^2"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Skizziere den Graphen von f + g mit f(x) = |x| und g(x) = |x − 1|.",
+          "answer": "Für x ≤ 0 gilt f + g = 1 − 2x (fallende Gerade), für 0 ≤ x ≤ 1 gilt f + g = 1 (waagerechte Strecke bei y = 1), für x ≥ 1 gilt f + g = 2x − 1 (steigende Gerade).",
+          "answerImage": "assets/images/ch01/s10_loesung.png",
+          "input": {
+            "type": "number",
+            "values": [
+              1.0
+            ],
+            "tolerance": 0.001,
+            "question": "Berechne (f + g)(0,5) für f(x) = |x| und g(x) = |x − 1|."
+          }
+        },
+        {
+          "value": 5,
+          "question": "Skizziere den Graphen von f + g mit f(x) = −x und g(x) = √x.",
+          "answer": "Definitionsmenge: x ≥ 0. Der Graph startet bei (0|0), steigt bis zum Hochpunkt bei (1/4 | 1/4) und schneidet bei x = 1 die x-Achse. Danach fällt er weiter ins Negative.",
+          "answerImage": "assets/images/ch01/s11_loesung.png",
+          "input": {
+            "type": "number",
+            "values": [
+              0.25
+            ],
+            "tolerance": 0.001,
+            "question": "Berechne (f + g)(1/4) für f(x) = −x und g(x) = √x."
+          }
+        }
       ]
     },
     {
       "name": "Verhalten für x → ±∞",
       "questions": [
-        {"value": 1, "question": "Ist die Funktion f mit f(x) = −x² + x/3 ganzrational? Falls ja, gib ihren Grad an.", "answer": "Ja, der Grad ist 2."},
-        {"value": 2, "question": "Beschreibe das Verhalten von f mit f(x) = −0,01x⁵ für x → +∞ und x → −∞.", "answer": "f(x) → −∞ für x → +∞ und f(x) → +∞ für x → −∞."},
-        {"value": 3, "question": "Gegeben sind f(x) = −2x³ + 2x und g(x) = 3x³ − 3x. Beschreibe das Verhalten von h = f + g für x → ±∞.", "answer": "h(x) = x³ − x. Es gilt h(x) → +∞ für x → +∞ und h(x) → −∞ für x → −∞."},
-        {"value": 4, "question": "Beschreibe das Verhalten von f mit f(x) = 2ˣ für x → +∞ und x → −∞.", "answer": "f(x) → +∞ für x → +∞ und f(x) → 0 für x → −∞."},
-        {"value": 5, "question": "Beschreibe das Verhalten von f mit f(x) = −1/√x für x → +∞.", "answer": "f(x) → 0 für x → +∞."}
+        {
+          "value": 1,
+          "question": "Ist die Funktion f mit f(x) = −x² + x/3 ganzrational? Falls ja, gib ihren Grad an.",
+          "answer": "Ja, der Grad ist 2.",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001,
+            "question": "Welchen Grad hat die ganzrationale Funktion f(x) = −x² + x/3? (Zahl)"
+          }
+        },
+        {
+          "value": 2,
+          "question": "Beschreibe das Verhalten von f mit f(x) = −0,01x⁵ für x → +∞ und x → −∞.",
+          "answer": "f(x) → −∞ für x → +∞ und f(x) → +∞ für x → −∞.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "-∞",
+              "-unendlich"
+            ],
+            "question": "Gegen welchen Wert strebt f(x) = −0,01x⁵ für x → +∞? (−∞, +∞ oder 0)"
+          }
+        },
+        {
+          "value": 3,
+          "question": "Gegeben sind f(x) = −2x³ + 2x und g(x) = 3x³ − 3x. Beschreibe das Verhalten von h = f + g für x → ±∞.",
+          "answer": "h(x) = x³ − x. Es gilt h(x) → +∞ für x → +∞ und h(x) → −∞ für x → −∞.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "-∞",
+              "-unendlich"
+            ],
+            "question": "Gegen welchen Wert strebt h(x) = x³ − x für x → −∞? (−∞, +∞ oder 0)"
+          }
+        },
+        {
+          "value": 4,
+          "question": "Beschreibe das Verhalten von f mit f(x) = 2ˣ für x → +∞ und x → −∞.",
+          "answer": "f(x) → +∞ für x → +∞ und f(x) → 0 für x → −∞.",
+          "input": {
+            "type": "number",
+            "values": [
+              0.0
+            ],
+            "tolerance": 0.001,
+            "question": "Gegen welchen Wert strebt f(x) = 2ˣ für x → −∞? (Zahl)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Beschreibe das Verhalten von f mit f(x) = −1/√x für x → +∞.",
+          "answer": "f(x) → 0 für x → +∞.",
+          "input": {
+            "type": "number",
+            "values": [
+              0.0
+            ],
+            "tolerance": 0.001,
+            "question": "Gegen welchen Wert strebt f(x) = −1/√x für x → +∞? (Zahl)"
+          }
+        }
       ]
     },
     {
       "name": "Symmetrie von Graphen",
       "questions": [
-        {"value": 1, "question": "Welche Aussage kann man zur Symmetrie des Graphen der Funktion f mit f(x) = x³ + √3 · x treffen?", "answer": "Der Graph ist punktsymmetrisch zum Ursprung, denn f ist eine ungerade Funktion."},
-        {"value": 2, "question": "Welches Kriterium beschreibt die Achsensymmetrie zur y-Achse einer (nicht unbedingt ganzrationalen) Funktion f?", "answer": "f(−x) = f(x)"},
-        {"value": 3, "question": "Untersuche den Graphen von f mit f(x) = 1/(x⁴ + 1) auf Symmetrie.", "answer": "Der Graph ist achsensymmetrisch zur y-Achse, denn f(−x) = f(x)."},
-        {"value": 4, "question": "Der Graph der Funktion f ist achsensymmetrisch zur y-Achse. Welche Aussage kann man über die Symmetrie des Graphen der Funktion g mit g(x) = a · f(x) + b treffen?", "answer": "g ist ebenfalls achsensymmetrisch zur y-Achse, denn g(−x) = a · f(−x) + b = a · f(x) + b = g(x)."},
-        {"value": 5, "question": "Welches Kriterium beschreibt die Punktsymmetrie des Graphen von f zum Punkt Z(3|0)? Antworten: (1) f(3−h) = −f(3−h)  (2) f(h−3) = f(3−h)  (3) f(3+h) = −f(3−h)  (4) f(3+h) = f(3−h)", "answer": "Kriterium (3): f(3 + h) = −f(3 − h) für alle h ∈ ℝ."}
+        {
+          "value": 1,
+          "question": "Welche Aussage kann man zur Symmetrie des Graphen der Funktion f mit f(x) = x³ + √3 · x treffen?",
+          "answer": "Der Graph ist punktsymmetrisch zum Ursprung, denn f ist eine ungerade Funktion.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "punktsymmetrischzumursprung",
+              "punktsymmetrisch"
+            ],
+            "question": "Welche Symmetrie hat f(x) = x³ + √3 · x? (achsensymmetrisch zur y-Achse oder punktsymmetrisch zum Ursprung)"
+          }
+        },
+        {
+          "value": 2,
+          "question": "Welches Kriterium beschreibt die Achsensymmetrie zur y-Achse einer (nicht unbedingt ganzrationalen) Funktion f?",
+          "answer": "f(−x) = f(x)",
+          "input": {
+            "type": "text",
+            "accept": [
+              "f(-x)=f(x)"
+            ]
+          }
+        },
+        {
+          "value": 3,
+          "question": "Untersuche den Graphen von f mit f(x) = 1/(x⁴ + 1) auf Symmetrie.",
+          "answer": "Der Graph ist achsensymmetrisch zur y-Achse, denn f(−x) = f(x).",
+          "input": {
+            "type": "text",
+            "accept": [
+              "achsensymmetrischzury-achse",
+              "achsensymmetrisch"
+            ],
+            "question": "Welche Symmetrie hat f(x) = 1/(x⁴ + 1)? (achsensymmetrisch zur y-Achse oder punktsymmetrisch zum Ursprung)"
+          }
+        },
+        {
+          "value": 4,
+          "question": "Der Graph der Funktion f ist achsensymmetrisch zur y-Achse. Welche Aussage kann man über die Symmetrie des Graphen der Funktion g mit g(x) = a · f(x) + b treffen?",
+          "answer": "g ist ebenfalls achsensymmetrisch zur y-Achse, denn g(−x) = a · f(−x) + b = a · f(x) + b = g(x).",
+          "input": {
+            "type": "text",
+            "accept": [
+              "ja"
+            ],
+            "question": "Ist g(x) = a · f(x) + b symmetrisch zur y-Achse, wenn f symmetrisch zur y-Achse ist? (ja/nein)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Welches Kriterium beschreibt die Punktsymmetrie des Graphen von f zum Punkt Z(3|0)? Antworten: (1) f(3−h) = −f(3−h)  (2) f(h−3) = f(3−h)  (3) f(3+h) = −f(3−h)  (4) f(3+h) = f(3−h)",
+          "answer": "Kriterium (3): f(3 + h) = −f(3 − h) für alle h ∈ ℝ.",
+          "input": {
+            "type": "number",
+            "values": [
+              3.0
+            ],
+            "tolerance": 0.001,
+            "question": "Welches Kriterium (Nummer 1, 2, 3 oder 4) beschreibt die Punktsymmetrie zu Z(3|0)? (Zahl)"
+          }
+        }
       ]
     },
     {
       "name": "Nullstellen",
       "questions": [
-        {"value": 1, "question": "Ermittle die Nullstellen der Funktion f mit f(x) = 4x² − 4x − 3.", "answer": "x₁ = 3/2 und x₂ = −1/2"},
-        {"value": 2, "question": "Ermittle die Nullstellen der Funktion f mit f(x) = x(x − 2)(x + 1).", "answer": "x₁ = 0, x₂ = 2, x₃ = −1"},
-        {"value": 3, "question": "Ermittle die Nullstellen der Funktion f mit f(x) = x⁴ − 5x² + 4.", "answer": "x₁ = 2, x₂ = −2, x₃ = 1, x₄ = −1. Hinweis: Substituiere z = x², dann folgt z² − 5z + 4 = 0 mit z = 1 oder z = 4."},
-        {"value": 4, "question": "Gegeben ist die Funktion f mit f(x) = x³ + 4x² + 3x. Skizziere den Graphen von f.", "answer": "Faktorisiert: f(x) = x(x + 1)(x + 3), also Nullstellen bei x = −3, x = −1 und x = 0. Der Graph kommt von unten, hat bei ca. H(−2,22 | 2,11) ein Hochpunkt, bei ca. T(−0,45 | −0,63) ein Tiefpunkt und steigt dann durch den Ursprung. Verhalten: f(x) → −∞ für x → −∞ und f(x) → +∞ für x → +∞.", "answerImage": "assets/images/ch01/s30_loesung.png"},
-        {"value": 5, "question": "Für welche Werte von a hat die Funktion f mit f(x) = x² + 4x + a a) zwei Nullstellen, b) genau eine Nullstelle, c) keine Nullstelle?", "answer": "Die Diskriminante ist D = 16 − 4a. a) für a < 4, b) für a = 4, c) für a > 4."}
+        {
+          "value": 1,
+          "question": "Ermittle die Nullstellen der Funktion f mit f(x) = 4x² − 4x − 3.",
+          "answer": "x₁ = 3/2 und x₂ = −1/2",
+          "input": {
+            "type": "set",
+            "values": [
+              1.5,
+              -0.5
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Ermittle die Nullstellen der Funktion f mit f(x) = x(x − 2)(x + 1).",
+          "answer": "x₁ = 0, x₂ = 2, x₃ = −1",
+          "input": {
+            "type": "set",
+            "values": [
+              0.0,
+              2.0,
+              -1.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Ermittle die Nullstellen der Funktion f mit f(x) = x⁴ − 5x² + 4.",
+          "answer": "x₁ = 2, x₂ = −2, x₃ = 1, x₄ = −1. Hinweis: Substituiere z = x², dann folgt z² − 5z + 4 = 0 mit z = 1 oder z = 4.",
+          "input": {
+            "type": "set",
+            "values": [
+              2.0,
+              -2.0,
+              1.0,
+              -1.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Gegeben ist die Funktion f mit f(x) = x³ + 4x² + 3x. Skizziere den Graphen von f.",
+          "answer": "Faktorisiert: f(x) = x(x + 1)(x + 3), also Nullstellen bei x = −3, x = −1 und x = 0. Der Graph kommt von unten, hat bei ca. H(−2,22 | 2,11) ein Hochpunkt, bei ca. T(−0,45 | −0,63) ein Tiefpunkt und steigt dann durch den Ursprung. Verhalten: f(x) → −∞ für x → −∞ und f(x) → +∞ für x → +∞.",
+          "answerImage": "assets/images/ch01/s30_loesung.png",
+          "input": {
+            "type": "set",
+            "values": [
+              -3.0,
+              -1.0,
+              0.0
+            ],
+            "tolerance": 0.001,
+            "question": "Gib alle Nullstellen von f(x) = x³ + 4x² + 3x an (mit ; trennen)."
+          }
+        },
+        {
+          "value": 5,
+          "question": "Für welche Werte von a hat die Funktion f mit f(x) = x² + 4x + a a) zwei Nullstellen, b) genau eine Nullstelle, c) keine Nullstelle?",
+          "answer": "Die Diskriminante ist D = 16 − 4a. a) für a < 4, b) für a = 4, c) für a > 4.",
+          "input": {
+            "type": "number",
+            "values": [
+              4.0
+            ],
+            "tolerance": 0.001,
+            "question": "Für welchen Wert von a hat f(x) = x² + 4x + a genau eine Nullstelle? (Zahl)"
+          }
+        }
       ]
     },
     {
       "name": "Linearfaktoren",
       "questions": [
-        {"value": 1, "question": "Gib eine ganzrationale Funktion möglichst niedrigen Grades an, die genau die Nullstellen x₁ = 0, x₂ = −1 und x₃ = −2 hat, wobei keine Nullstelle mehrfach ist.", "answer": "z. B. f(x) = x · (x + 1) · (x + 2)"},
-        {"value": 2, "question": "Gib eine ganzrationale Funktion an, die die doppelte Nullstelle x₁ = 3 und die dreifache Nullstelle x₂ = −1 besitzt.", "answer": "z. B. f(x) = (x − 3)² · (x + 1)³"},
-        {"value": 3, "question": "Bestimme die Parameter a, b und c so, dass die Funktion f mit f(x) = a(x − b)(x − c) die Nullstellen −1 und 3 hat und der Graph durch den Punkt P(0|1) verläuft.", "answer": "a = −1/3, b = −1, c = 3. Kontrolle: f(0) = −1/3 · (0 + 1) · (0 − 3) = 1."},
-        {"value": 4, "question": "Bestimme zu den Vorgaben des abgebildeten Graphen eine Funktion möglichst niedrigen Grades.", "answer": "f(x) = −(x − 1)² · (x + 1)². Die Nullstellen ±1 sind doppelt, der Graph berührt die x-Achse dort nur.", "questionImage": "assets/images/ch01/s35_frage.png"},
-        {"value": 5, "question": "Wie viele Nullstellen kann eine Funktion vom Grad 4 höchstens besitzen? Warum?", "answer": "Höchstens 4 Nullstellen. Mehr sind nicht möglich: Fünf Nullstellen würden fünf Linearfaktoren entsprechen, der Grad wäre dann mindestens 5."}
+        {
+          "value": 1,
+          "question": "Gib eine ganzrationale Funktion möglichst niedrigen Grades an, die genau die Nullstellen x₁ = 0, x₂ = −1 und x₃ = −2 hat, wobei keine Nullstelle mehrfach ist.",
+          "answer": "z. B. f(x) = x · (x + 1) · (x + 2)",
+          "input": {
+            "type": "text",
+            "accept": [
+              "x(x+1)(x+2)",
+              "x(x+2)(x+1)",
+              "(x+1)x(x+2)",
+              "(x+1)(x+2)x",
+              "(x+2)x(x+1)",
+              "(x+2)(x+1)x"
+            ],
+            "question": "Gib eine ganzrationale Funktion niedrigsten Grades mit den Nullstellen 0, −1 und −2 in faktorisierter Form an."
+          }
+        },
+        {
+          "value": 2,
+          "question": "Gib eine ganzrationale Funktion an, die die doppelte Nullstelle x₁ = 3 und die dreifache Nullstelle x₂ = −1 besitzt.",
+          "answer": "z. B. f(x) = (x − 3)² · (x + 1)³",
+          "input": {
+            "type": "text",
+            "accept": [
+              "(x-3)^2(x+1)^3",
+              "(x+1)^3(x-3)^2"
+            ],
+            "question": "Gib eine ganzrationale Funktion in faktorisierter Form an, die die doppelte Nullstelle 3 und die dreifache Nullstelle −1 hat."
+          }
+        },
+        {
+          "value": 3,
+          "question": "Bestimme die Parameter a, b und c so, dass die Funktion f mit f(x) = a(x − b)(x − c) die Nullstellen −1 und 3 hat und der Graph durch den Punkt P(0|1) verläuft.",
+          "answer": "a = −1/3, b = −1, c = 3. Kontrolle: f(0) = −1/3 · (0 + 1) · (0 − 3) = 1.",
+          "input": {
+            "type": "set",
+            "values": [
+              -0.3333333333333333,
+              -1.0,
+              3.0
+            ],
+            "tolerance": 0.001,
+            "question": "Gib a, b und c an (mit ; trennen), für f(x) = a(x − b)(x − c) mit den Nullstellen −1 und 3, der durch P(0|1) verläuft."
+          }
+        },
+        {
+          "value": 4,
+          "question": "Bestimme zu den Vorgaben des abgebildeten Graphen eine Funktion möglichst niedrigen Grades.",
+          "answer": "f(x) = −(x − 1)² · (x + 1)². Die Nullstellen ±1 sind doppelt, der Graph berührt die x-Achse dort nur.",
+          "questionImage": "assets/images/ch01/s35_frage.png",
+          "input": {
+            "type": "text",
+            "accept": [
+              "-(x-1)^2(x+1)^2",
+              "-(x+1)^2(x-1)^2",
+              "-(x^2-1)^2"
+            ]
+          }
+        },
+        {
+          "value": 5,
+          "question": "Wie viele Nullstellen kann eine Funktion vom Grad 4 höchstens besitzen? Warum?",
+          "answer": "Höchstens 4 Nullstellen. Mehr sind nicht möglich: Fünf Nullstellen würden fünf Linearfaktoren entsprechen, der Grad wäre dann mindestens 5.",
+          "input": {
+            "type": "number",
+            "values": [
+              4.0
+            ],
+            "tolerance": 0.001,
+            "question": "Wie viele Nullstellen kann eine Funktion vom Grad 4 höchstens haben? (Zahl)"
+          }
+        }
       ]
     }
   ]

@@ -16,6 +16,34 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "assets" / "content"
 
 
+INPUT_TYPES = {"number", "set", "text"}
+
+
+def check_input(path: Path, cat_name: str, q: dict, errors: list[str]) -> None:
+    """Prüft die Eingabe-Regel einer Frage (Eingabe-Modus)."""
+    where = f"{path.name} / {cat_name} / Wert {q.get('value')}"
+    spec = q.get("input")
+    if not isinstance(spec, dict):
+        errors.append(f"{where}: 'input' fehlt")
+        return
+    kind = spec.get("type")
+    if kind not in INPUT_TYPES:
+        errors.append(f"{where}: input.type '{kind}' unbekannt")
+        return
+    if kind == "number":
+        values = spec.get("values", [])
+        if not (isinstance(values, list) and len(values) == 1):
+            errors.append(f"{where}: number braucht genau einen Wert in 'values'")
+    elif kind == "set":
+        values = spec.get("values", [])
+        if not (isinstance(values, list) and len(values) >= 1):
+            errors.append(f"{where}: set braucht mindestens einen Wert in 'values'")
+    else:
+        accept = spec.get("accept", [])
+        if not (isinstance(accept, list) and accept and all(isinstance(a, str) and a.strip() for a in accept)):
+            errors.append(f"{where}: text braucht mindestens eine Antwort in 'accept'")
+
+
 def check_chapter(path: Path, errors: list[str]) -> dict | None:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -41,6 +69,7 @@ def check_chapter(path: Path, errors: list[str]) -> dict | None:
             for field in ("question", "answer"):
                 if not str(q.get(field, "")).strip():
                     errors.append(f"{path.name} / {name} / Wert {q.get('value')}: '{field}' fehlt oder leer")
+            check_input(path, name, q, errors)
             for field in ("questionImage", "answerImage"):
                 img = q.get(field)
                 if img and not (ROOT / img).is_file():

@@ -8,51 +8,338 @@
     {
       "name": "Grundfunktionen",
       "questions": [
-        {"value": 1, "question": "Welchen Wert hat cos(0)?", "answer": "cos(0) = 1"},
-        {"value": 2, "question": "Welche Periode hat f(x) = sin(x)?", "answer": "2π (also 360°)"},
-        {"value": 3, "question": "Gib alle Nullstellen von f(x) = sin(x) im Intervall [0; 2π] an.", "answer": "x = 0, x = π und x = 2π"},
-        {"value": 4, "question": "Welche Symmetrie besitzt die Kosinusfunktion?", "answer": "Achsensymmetrisch zur y-Achse, denn cos(−x) = cos(x)."},
-        {"value": 5, "question": "Gib den Wertebereich der Sinusfunktion an.", "answer": "W = [−1; 1]"}
+        {
+          "value": 1,
+          "question": "Welchen Wert hat cos(0)?",
+          "answer": "cos(0) = 1",
+          "input": {
+            "type": "number",
+            "values": [
+              1.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Welche Periode hat f(x) = sin(x)?",
+          "answer": "2π (also 360°)",
+          "input": {
+            "type": "number",
+            "values": [
+              6.283185307179586
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Gib alle Nullstellen von f(x) = sin(x) im Intervall [0; 2π] an.",
+          "answer": "x = 0, x = π und x = 2π",
+          "input": {
+            "type": "set",
+            "values": [
+              0.0,
+              3.141592653589793,
+              6.283185307179586
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Welche Symmetrie besitzt die Kosinusfunktion?",
+          "answer": "Achsensymmetrisch zur y-Achse, denn cos(−x) = cos(x).",
+          "input": {
+            "type": "text",
+            "accept": [
+              "achsensymmetrisch",
+              "achsensymmetrischzury-achse"
+            ]
+          }
+        },
+        {
+          "value": 5,
+          "question": "Gib den Wertebereich der Sinusfunktion an.",
+          "answer": "W = [−1; 1]",
+          "input": {
+            "type": "text",
+            "accept": [
+              "[-1;1]",
+              "[-1,1]"
+            ]
+          }
+        }
       ]
     },
     {
       "name": "Periode",
       "questions": [
-        {"value": 1, "question": "Welche Periode hat f(x) = sin(2x)?", "answer": "π, denn 2π / 2 = π."},
-        {"value": 2, "question": "Welche Periode hat f(x) = cos(x/2)?", "answer": "4π, denn 2π / (1/2) = 4π."},
-        {"value": 3, "question": "Welche Periode hat f(x) = sin(3x)?", "answer": "2π/3"},
-        {"value": 4, "question": "Welche Periode hat f(x) = sin(πx)?", "answer": "2, denn 2π / π = 2."},
-        {"value": 5, "question": "Welche Periode hat f(x) = 2 · sin(4x − π)?", "answer": "π/2, denn 2π / 4 = π/2. Die Verschiebung ändert die Periode nicht."}
+        {
+          "value": 1,
+          "question": "Welche Periode hat f(x) = sin(2x)?",
+          "answer": "π, denn 2π / 2 = π.",
+          "input": {
+            "type": "number",
+            "values": [
+              3.141592653589793
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Welche Periode hat f(x) = cos(x/2)?",
+          "answer": "4π, denn 2π / (1/2) = 4π.",
+          "input": {
+            "type": "number",
+            "values": [
+              12.566370614359172
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Welche Periode hat f(x) = sin(3x)?",
+          "answer": "2π/3",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0943951023931953
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Welche Periode hat f(x) = sin(πx)?",
+          "answer": "2, denn 2π / π = 2.",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 5,
+          "question": "Welche Periode hat f(x) = 2 · sin(4x − π)?",
+          "answer": "π/2, denn 2π / 4 = π/2. Die Verschiebung ändert die Periode nicht.",
+          "input": {
+            "type": "number",
+            "values": [
+              1.5707963267948966
+            ],
+            "tolerance": 0.001
+          }
+        }
       ]
     },
     {
       "name": "Amplitude",
       "questions": [
-        {"value": 1, "question": "Welche Amplitude hat f(x) = 3 · sin(x)?", "answer": "3"},
-        {"value": 2, "question": "Welche Amplitude hat f(x) = −2 · cos(x)?", "answer": "2. Das Minuszeichen spiegelt den Graphen nur an der x-Achse."},
-        {"value": 3, "question": "Gib den Wertebereich von f(x) = 3 · sin(x) + 1 an.", "answer": "W = [−2; 4]"},
-        {"value": 4, "question": "Gib den Wertebereich von f(x) = −0,5 · cos(x) − 2 an.", "answer": "W = [−2,5; −1,5]"},
-        {"value": 5, "question": "Gib eine Funktion f(x) = a · sin(bx) an, deren Graph die Amplitude 4 und die Periode π hat.", "answer": "z. B. f(x) = 4 · sin(2x), denn 2π / 2 = π."}
+        {
+          "value": 1,
+          "question": "Welche Amplitude hat f(x) = 3 · sin(x)?",
+          "answer": "3",
+          "input": {
+            "type": "number",
+            "values": [
+              3.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Welche Amplitude hat f(x) = −2 · cos(x)?",
+          "answer": "2. Das Minuszeichen spiegelt den Graphen nur an der x-Achse.",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Gib den Wertebereich von f(x) = 3 · sin(x) + 1 an.",
+          "answer": "W = [−2; 4]",
+          "input": {
+            "type": "text",
+            "accept": [
+              "[-2;4]",
+              "[-2,4]"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "question": "Gib den Wertebereich von f(x) = −0,5 · cos(x) − 2 an.",
+          "answer": "W = [−2,5; −1,5]",
+          "input": {
+            "type": "text",
+            "accept": [
+              "[-2.5;-1.5]",
+              "[-2,5;-1,5]"
+            ]
+          }
+        },
+        {
+          "value": 5,
+          "question": "Gib eine Funktion f(x) = a · sin(bx) an, deren Graph die Amplitude 4 und die Periode π hat.",
+          "answer": "z. B. f(x) = 4 · sin(2x), denn 2π / 2 = π.",
+          "input": {
+            "type": "number",
+            "values": [
+              4.0
+            ],
+            "tolerance": 0.001,
+            "question": "Gib den Streckfaktor a > 0 an, sodass f(x) = a · sin(2x) die Amplitude 4 hat. (Zahl)"
+          }
+        }
       ]
     },
     {
       "name": "Verschieben",
       "questions": [
-        {"value": 1, "question": "Um wie viele Einheiten und in welche Richtung verschiebt sich der Graph von f(x) = sin(x) + 2 gegenüber dem Graphen von sin(x)?", "answer": "2 Einheiten nach oben (in positive y-Richtung)."},
-        {"value": 2, "question": "Der Graph von f(x) = cos(x) wird um π/2 nach rechts verschoben. Gib die neue Funktion an.", "answer": "g(x) = cos(x − π/2). Dieser Graph ist identisch mit dem Graphen von sin(x)."},
-        {"value": 3, "question": "Gib die Funktion an, die aus f(x) = sin(x) durch Verschiebung um π nach links entsteht.", "answer": "g(x) = sin(x + π). Das ist gleich −sin(x)."},
-        {"value": 4, "question": "Welche Verschiebung wandelt f(x) = sin(x) in g(x) = sin(x − π/4) + 1 um?", "answer": "π/4 nach rechts und 1 Einheit nach oben."},
-        {"value": 5, "question": "Bestimme den Hochpunkt von f(x) = sin(x − π/2) + 3 im Intervall [0; 2π].", "answer": "H(π | 4). Der Sinus ist maximal 1, wenn x − π/2 = π/2 ist, also x = π."}
+        {
+          "value": 1,
+          "question": "Um wie viele Einheiten und in welche Richtung verschiebt sich der Graph von f(x) = sin(x) + 2 gegenüber dem Graphen von sin(x)?",
+          "answer": "2 Einheiten nach oben (in positive y-Richtung).",
+          "input": {
+            "type": "number",
+            "values": [
+              2.0
+            ],
+            "tolerance": 0.001,
+            "question": "Um wie viele Einheiten (in positive y-Richtung) ist der Graph von f(x) = sin(x) + 2 gegenüber sin(x) verschoben? (Zahl)"
+          }
+        },
+        {
+          "value": 2,
+          "question": "Der Graph von f(x) = cos(x) wird um π/2 nach rechts verschoben. Gib die neue Funktion an.",
+          "answer": "g(x) = cos(x − π/2). Dieser Graph ist identisch mit dem Graphen von sin(x).",
+          "input": {
+            "type": "text",
+            "accept": [
+              "cos(x-π/2)",
+              "cos(x-pi/2)"
+            ],
+            "question": "Gib die Funktion an, die aus cos(x) durch Verschiebung um π/2 nach rechts entsteht."
+          }
+        },
+        {
+          "value": 3,
+          "question": "Gib die Funktion an, die aus f(x) = sin(x) durch Verschiebung um π nach links entsteht.",
+          "answer": "g(x) = sin(x + π). Das ist gleich −sin(x).",
+          "input": {
+            "type": "text",
+            "accept": [
+              "sin(x+π)",
+              "sin(x+pi)",
+              "-sin(x)"
+            ],
+            "question": "Gib die Funktion an, die aus sin(x) durch Verschiebung um π nach links entsteht."
+          }
+        },
+        {
+          "value": 4,
+          "question": "Welche Verschiebung wandelt f(x) = sin(x) in g(x) = sin(x − π/4) + 1 um?",
+          "answer": "π/4 nach rechts und 1 Einheit nach oben.",
+          "input": {
+            "type": "number",
+            "values": [
+              0.7853981633974483
+            ],
+            "tolerance": 0.001,
+            "question": "Um welchen Wert (Bogenmaß, nach rechts) wird sin(x) verschoben, damit sin(x − π/4) + 1 entsteht? (z. B. π/4)"
+          }
+        },
+        {
+          "value": 5,
+          "question": "Bestimme den Hochpunkt von f(x) = sin(x − π/2) + 3 im Intervall [0; 2π].",
+          "answer": "H(π | 4). Der Sinus ist maximal 1, wenn x − π/2 = π/2 ist, also x = π.",
+          "input": {
+            "type": "text",
+            "accept": [
+              "(π|4)",
+              "(pi|4)"
+            ]
+          }
+        }
       ]
     },
     {
       "name": "Gleichungen",
       "questions": [
-        {"value": 1, "question": "Löse cos(x) = 0 im Intervall [0; 2π].", "answer": "x = π/2 und x = 3π/2"},
-        {"value": 2, "question": "Löse sin(x) = 1 im Intervall [0; 2π].", "answer": "x = π/2"},
-        {"value": 3, "question": "Löse sin(x) = 0,5 im Intervall [0; 2π].", "answer": "x = π/6 und x = 5π/6"},
-        {"value": 4, "question": "Löse cos(x) = −1/2 im Intervall [0; 2π].", "answer": "x = 2π/3 und x = 4π/3"},
-        {"value": 5, "question": "Löse 2 · sin(x) + 1 = 0 im Intervall [0; 2π].", "answer": "sin(x) = −1/2, also x = 7π/6 und x = 11π/6."}
+        {
+          "value": 1,
+          "question": "Löse cos(x) = 0 im Intervall [0; 2π].",
+          "answer": "x = π/2 und x = 3π/2",
+          "input": {
+            "type": "set",
+            "values": [
+              1.5707963267948966,
+              4.71238898038469
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 2,
+          "question": "Löse sin(x) = 1 im Intervall [0; 2π].",
+          "answer": "x = π/2",
+          "input": {
+            "type": "number",
+            "values": [
+              1.5707963267948966
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 3,
+          "question": "Löse sin(x) = 0,5 im Intervall [0; 2π].",
+          "answer": "x = π/6 und x = 5π/6",
+          "input": {
+            "type": "set",
+            "values": [
+              0.5235987755982988,
+              2.6179938779914944
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 4,
+          "question": "Löse cos(x) = −1/2 im Intervall [0; 2π].",
+          "answer": "x = 2π/3 und x = 4π/3",
+          "input": {
+            "type": "set",
+            "values": [
+              2.0943951023931953,
+              4.1887902047863905
+            ],
+            "tolerance": 0.001
+          }
+        },
+        {
+          "value": 5,
+          "question": "Löse 2 · sin(x) + 1 = 0 im Intervall [0; 2π].",
+          "answer": "sin(x) = −1/2, also x = 7π/6 und x = 11π/6.",
+          "input": {
+            "type": "set",
+            "values": [
+              3.665191429188092,
+              5.759586531581287
+            ],
+            "tolerance": 0.001
+          }
+        }
       ]
     }
   ]

@@ -31,6 +31,25 @@ tools/build_legal_html.py    Erzeugt docs/*.html aus assets/legal/*.md
 .github/workflows/release-debug-apk.yml  Tag debug-v* → Debug-APK (alles frei) als Pre-Release
 ```
 
+## Spielmodi
+
+Beim Start wählt man den Modus, über das Menü der Startseite lässt er sich wechseln.
+
+- **Live-Modus:** Der Spielemaster zeigt die Fragen, die Teams antworten vor Ort. Der Spielemaster deckt die Lösung auf und bewertet mit „Richtig“, „Falsch“ oder „Ohne Punkte“.
+- **Eingabe-Modus:** Das Team tippt die Antwort ein. Das Spiel prüft automatisch. Richtig gibt die Punkte, falsch gibt 0 Punkte.
+
+Für den Eingabe-Modus hat jede Frage eine Prüfregel (`input` in `assets/content/*.json`):
+
+| Typ | Bedeutung | Beispiel |
+|---|---|---|
+| `number` | eine Zahl, mit Toleranz | `{"type": "number", "values": [1.5]}` |
+| `set` | mehrere Zahlen, Reihenfolge egal, mit `;` getrennt | `{"type": "set", "values": [3, -3]}` |
+| `text` | Text, mehrere Varianten möglich, Groß/Klein und Leerzeichen egal | `{"type": "text", "accept": ["x^2+3"]}` |
+
+Zahleingaben akzeptieren Brüche (`3/2`), Dezimalzahlen mit Komma (`1,5`), `π`, `√` und Einheiten (`28 cm²`). Eine Frage kann mit `"question"` in der Prüfregel eine eigene Formulierung für den Eingabe-Modus bekommen.
+
+Die Prüflogik steht in `lib/game/answer_checker.dart` und ist in `test/answer_checker_test.dart` abgedeckt.
+
 ## Builds
 
 | Build | Befehl | Inhalt | Signatur |

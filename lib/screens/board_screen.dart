@@ -19,7 +19,7 @@ class BoardScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: Text('Klasse ${chapter.grade}'),
+          title: Text('Klasse ${chapter.grade} · ${GameState.instance.mode.label}'),
           actions: [
             IconButton(
               icon: const Icon(Icons.groups),
@@ -110,6 +110,8 @@ class _Board extends StatelessWidget {
                                   points: question.value * 100,
                                   used: GameState.instance
                                       .isUsed('${chapter.id}/$c/${question.value}'),
+                                  unavailable: GameState.instance.mode == GameMode.input &&
+                                      question.input == null,
                                   onTap: () => _open(context, c, question),
                                 ),
                               ),
@@ -184,34 +186,39 @@ class _ValueTile extends StatelessWidget {
     required this.color,
     required this.points,
     required this.used,
+    required this.unavailable,
     required this.onTap,
   });
 
   final Color color;
   final int points;
   final bool used;
+  final bool unavailable;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final blocked = used || unavailable;
     return Material(
-      color: used ? Colors.white12 : color,
+      color: blocked ? Colors.white12 : color,
       borderRadius: BorderRadius.circular(14),
-      elevation: used ? 0 : 3,
+      elevation: blocked ? 0 : 3,
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
-        onTap: used ? null : onTap,
+        onTap: blocked ? null : onTap,
         child: Center(
           child: used
               ? const Icon(Icons.check_rounded, color: Colors.white38, size: 28)
-              : Text(
-                  '$points',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.onColor(color),
-                  ),
-                ),
+              : unavailable
+                  ? const Icon(Icons.lock_outline, color: Colors.white38, size: 24)
+                  : Text(
+                      '$points',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.onColor(color),
+                      ),
+                    ),
         ),
       ),
     );

@@ -1,5 +1,21 @@
 import 'package:flutter/foundation.dart';
 
+enum GameMode {
+  live(
+    'Live-Modus',
+    'Der Spielemaster zeigt die Fragen. Die Teams antworten vor Ort, der Spielemaster bewertet mit Richtig oder Falsch.',
+  ),
+  input(
+    'Eingabe-Modus',
+    'Das Team tippt die Antwort ein. Das Spiel prüft automatisch und vergibt die Punkte.',
+  );
+
+  const GameMode(this.label, this.description);
+
+  final String label;
+  final String description;
+}
+
 class Team {
   Team(this.name);
 
@@ -7,16 +23,22 @@ class Team {
   int score = 0;
 }
 
-/// Spielstand einer Sitzung (Teams, Punkte, bereits gespielte Fragen).
+/// Spielstand einer Sitzung (Modus, Teams, Punkte, bereits gespielte Fragen).
 class GameState extends ChangeNotifier {
   GameState._();
   static final GameState instance = GameState._();
 
   static const int maxTeams = 4;
 
+  GameMode mode = GameMode.live;
   final List<Team> teams = [Team('Team 1'), Team('Team 2')];
   int activeIndex = 0;
   final Set<String> _used = {};
+
+  void setMode(GameMode newMode) {
+    mode = newMode;
+    notifyListeners();
+  }
 
   bool isUsed(String key) => _used.contains(key);
 
